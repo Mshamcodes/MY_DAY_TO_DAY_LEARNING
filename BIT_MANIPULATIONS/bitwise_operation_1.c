@@ -9,7 +9,6 @@ bool getBit(int num , int i)
     return ((num & (1 << i)) != 0);
 }
 
-
 // function used for setBit
 int setBit(int num, int i)
 {
