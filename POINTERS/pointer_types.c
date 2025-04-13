@@ -21,10 +21,11 @@
 // 19. Pointer to extern - stores the address of an extern, it is used to access the members of an extern using a pointer
 // 20. Pointer to register - stores the address of a register, it is used to access the members of a register using a pointer
 
+// BONUS : Pointer to dangling pointer - stores the address of a dangling pointer, it is used to access the members of a dangling pointer using a pointer
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h> // For strcpy
+#include <string.h> 
 
 #define LOG_MESSAGE printf
 
@@ -278,7 +279,7 @@ void dangling_pointer()
     LOG_MESSAGE("Dangling Pointer: Value = %d, Address = %p\n", *ptr, (void *)ptr);
     free(ptr); // Free allocated memory
     // ptr = NULL; // Set pointer to NULL to avoid dangling pointer
-    
+
     // LOG_MESSAGE("Dangling Pointer: Value = %d, Address = %p\n", *ptr, (void *)ptr); // Undefined behavior: accessing freed memory
 }
 
