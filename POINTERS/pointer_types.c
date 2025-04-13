@@ -1,7 +1,5 @@
 // Brief understanding of pointer types in C
 
-
-
 // 1. Integer pointer - stores the address of an integer variable
 // 2. Character pointer - stores the address of a character variable
 // 3. Float pointer - stores the address of a float variable
@@ -22,14 +20,11 @@
 // 18. Pointer to static - stores the address of a static, it is used to access the members of a static using a pointer
 // 19. Pointer to extern - stores the address of an extern, it is used to access the members of an extern using a pointer
 // 20. Pointer to register - stores the address of a register, it is used to access the members of a register using a pointer
-// 21. Pointer to thread - stores the address of a thread, it is used to access the members of a thread using a pointer
-// 22. Pointer to mutex - stores the address of a mutex, it is used to access the members of a mutex using a pointer
-// 23. Pointer to condition variable - stores the address of a condition variable, it is used to access the members of a condition variable using a pointer
-// 24. Pointer to semaphore - stores the address of a semaphore, it is used to access the members of a semaphore using a pointer
-// 25. Pointer to file - stores the address of a file, it is used to access the members of a file using a pointer
-// 26. Pointer to socket - stores the address of a socket, it is used to access the members of a socket using a pointer.
+
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h> // For strcpy
 
 #define LOG_MESSAGE printf
 
@@ -109,11 +104,16 @@ void array_pointer()
 {
     LOG_MESSAGE("Array Pointer Example\n");
     int arr[] = {1, 2, 3};
-    int *p = arr;
-    LOG_MESSAGE("Array Pointer: First element = %d, Address = %p\n", *p, (void *)p);
-    LOG_MESSAGE("Array Pointer: Second element = %d, Address = %p\n", *(p + 1), (void *)(p + 1));
-    LOG_MESSAGE("Array Pointer: Third element = %d, Address = %p\n", *(p + 2), (void *)(p + 2));
-    LOG_MESSAGE("Size of array pointer: %zu bytes\n", sizeof(p));
+    int *ptr = arr;   //    initialize the pointer to array type (gives the first element address arr[0])
+    //int *ptr = &arr;   //    Invalid declaration cause assigning a pointer to an array (int (*)[3]) to a pointer to an integer (int *) is not allowed because they point to different types of memory structures.
+    
+    int (*ptr1)[3] = &arr;  //  valid declaration cause assigning a pointer to an array type (int (*)[3]) to a pointer to an integer (int *) is allowed because they point to the same type of memory structure.
+
+    LOG_MESSAGE("Array Pointer: First element = %d, Address = %p\n", *ptr, (void *)ptr);
+    LOG_MESSAGE("Array Pointer: First element = %d, Address = %p\n", *ptr1, (void *)ptr1);
+    LOG_MESSAGE("Array Pointer: Second element = %d, Address = %p\n", *(ptr + 1), (void *)(ptr + 1));
+    LOG_MESSAGE("Array Pointer: Third element = %d, Address = %p\n", *(ptr + 2), (void *)(ptr + 2));
+    LOG_MESSAGE("Size of array pointer: %zu bytes\n", sizeof(ptr));
     LOG_MESSAGE("Size of array: %zu bytes\n", sizeof(arr));
     LOG_MESSAGE("Size of array pointer: %zu bytes\n", sizeof(int *));
 }
@@ -132,6 +132,155 @@ void pointer_to_pointer()
     LOG_MESSAGE("Pointer to Pointer: Address of p = %p\n", (void *)&ptr);
 }
 
+// Function for Pointer to structure 
+void pointer_to_structure() 
+{
+    LOG_MESSAGE("Pointer to Structure Example\n");
+    struct myStruct 
+    {
+        int num;
+        char name[10];
+        float percentage;
+    };
+    struct myStruct my_sturct_obj = {10, "Mahadev", 90.5}; // Declare a structure variable
+    struct myStruct *ptr = &my_sturct_obj; // Pointer to structure
+    LOG_MESSAGE("Pointer to Structure: num = %d, name = %s, percentage = %.2f", ptr->num, ptr->name, ptr->percentage);
+}
+
+// Function for Pointer to union
+void pointer_to_union() 
+{
+    LOG_MESSAGE("Pointer to Union Example\n");
+    union myUnion 
+    {
+        int num;
+        char name[10];
+        float percentage;
+    };
+    union myUnion my_union_obj; // Declare a union variable
+    union myUnion *ptr = &my_union_obj; // Pointer to union
+
+    my_union_obj.num = 10; // Assign to `num` 
+    LOG_MESSAGE("Pointer to Union: num = %d\n", ptr->num);
+    
+    strcpy(my_union_obj.name, "Mahadev"); // Assign to `name`  
+    LOG_MESSAGE("Pointer to Union: name = %s\n", ptr->name);     
+    
+    my_union_obj.percentage = 90.0f; // Assign to `percentage`           // not if I assign the percentage before char then the union will override the value of percentage with the value of char name. the last assigned value will be stored in the union. 
+    LOG_MESSAGE("Pointer to Union: percentage = %.2f\n", ptr->percentage);   
+
+    LOG_MESSAGE("Pointer to Union: Address of union = %p\n", sizeof(ptr));
+}
+
+// function for pointer to enum
+void pointer_to_enum() 
+{
+    LOG_MESSAGE("Pointer to Enum Example\n");
+    enum myEnum 
+    { 
+        RED, 
+        GREEN, 
+        BLUE 
+    };
+    enum myEnum color1 = RED; // Declare an enum variable
+    enum myEnum *ptr1 = &color1; // Pointer to enum variable
+    LOG_MESSAGE("Pointer to Enum: Value = %d, Address = %p\n", *ptr1, (void *)ptr1);
+    enum myEnum color2 = GREEN; // Declare an enum variable
+    enum myEnum *ptr2 = &color2; // Pointer to enum variable
+    LOG_MESSAGE("Pointer to Enum: Value = %d, Address = %p\n", *ptr2, (void *)ptr2);
+    LOG_MESSAGE("Size of enum pointer: %zu bytes\n", sizeof(ptr2));
+    LOG_MESSAGE("Size of enum: %zu bytes\n", sizeof(color2));
+    enum myEnum color3 = BLUE; // Declare an enum variable
+    enum myEnum *ptr3 = &color3; // Pointer to enum variable
+    LOG_MESSAGE("Pointer to Enum: Value = %d, Address = %p\n", *ptr3, (void *)ptr3);
+}
+
+// funtion to pointer to typedef
+void pointer_to_typedef() 
+{
+    LOG_MESSAGE("Pointer to Typedef Example\n");
+    typedef struct myTypedef{
+        int num;
+        char name[10];
+        float percentage;
+    } myTypedef; // Define a typede; 
+    struct myTypedef my_typedef_obj = {10, "Mahadev", 90.5}; // Declare a typedef variable
+    myTypedef *ptr = &my_typedef_obj; // Pointer to typedef variable
+    LOG_MESSAGE("Pointer to Typedef: num = %d, name = %s, percentage = %.2f\n", ptr->num, ptr->name, ptr->percentage);
+}
+
+// Function to demonstrate pointer to const
+void pointer_to_const() 
+{
+    LOG_MESSAGE("Pointer to Const Example\n");
+    const int num = 10; // Declare a const variable
+    const int *ptr = &num; // Pointer to const variable
+    LOG_MESSAGE("Pointer to Const: Value = %d, Address = %p\n", *ptr, (void *)ptr);
+    // *ptr = 20; // Error: cannot modify value of const variable
+}
+
+// Function to demonstrate pointer to volatile
+void pointer_to_volatile() 
+{
+    LOG_MESSAGE("Pointer to Volatile Example\n");
+    volatile int num = 10; // Declare a volatile variable (num is declared as volatile, meaning the compiler must always read its value from memory, not from a register or cache.)
+    volatile int *ptr = &num; // Pointer to volatile variable
+    LOG_MESSAGE("Pointer to Volatile: Value = %d, Address = %p\n", *ptr, (void *)ptr);
+    // *ptr = 20; // Error: cannot modify value of volatile variable
+}
+
+// Function to demonstrate pointer to restrict
+void pointer_to_restrict() 
+{
+    LOG_MESSAGE("Pointer to Restrict Example\n");
+    int num = 10; // Declare a variable
+    int *restrict ptr = &num; // Pointer to variable with restrict qualifier
+    
+    LOG_MESSAGE("Pointer to Restrict: Value = %d, Address = %p\n", *ptr, (void *)ptr);
+    // *ptr = 20; // Error: cannot modify value of variable with restrict qualifier
+}
+
+// Function to demonstrate pointer to static
+void pointer_to_static() 
+{
+    LOG_MESSAGE("Pointer to Static Example\n");
+    static int num = 10; // Declare a static variable
+    static int *ptr = &num; // Pointer to static variable
+    LOG_MESSAGE("Pointer to Static: Value = %d, Address = %p\n", *ptr, (void *)ptr);
+    // *ptr = 20; // Error: cannot modify value of static variable
+}
+
+// Function to demonstrate pointer to extern
+void pointer_to_extern() 
+{
+    LOG_MESSAGE("Pointer to Extern Example\n");
+    extern int num; // Declare an extern variable
+    extern int *ptr; // Pointer to extern variable
+    LOG_MESSAGE("Pointer to Extern: Value = %d, Address = %p\n", *ptr, (void *)ptr);
+    // *ptr = 20; // Error: cannot modify value of extern variable
+}
+
+// Function to demonstrate pointer to register
+void pointer_to_register() 
+{
+    LOG_MESSAGE("Pointer to Register Example\n");
+    register int num = 10; // Declare a register variable
+    register int *ptr = &num; // Pointer to register variable
+    LOG_MESSAGE("Pointer to Register: Value = %d, Address = %p\n", *ptr, (void *)ptr);
+    // *ptr = 20; // Error: cannot modify value of register variable
+}
+
+// Function to demonstrate dangling pointer 
+void dangling_pointer()
+{
+    int *ptr = (int *)malloc(sizeof(int));
+    *ptr = 10; // Assign value to allocated memory
+    LOG_MESSAGE("Dangling Pointer: Value = %d, Address = %p\n", *ptr, (void *)ptr);
+    free(ptr); // Free allocated memory
+    // ptr = NULL; // Set pointer to NULL to avoid dangling pointer
+    
+    // LOG_MESSAGE("Dangling Pointer: Value = %d, Address = %p\n", *ptr, (void *)ptr); // Undefined behavior: accessing freed memory
+}
 
 // Main function to call all examples
 int main() 
@@ -153,5 +302,27 @@ int main()
     array_pointer();
     LOG_MESSAGE("\n");
     pointer_to_pointer();
+    LOG_MESSAGE("\n");
+    pointer_to_structure();
+    LOG_MESSAGE("\n");
+    pointer_to_union();
+    LOG_MESSAGE("\n");
+    pointer_to_enum();
+    LOG_MESSAGE("\n");
+    pointer_to_typedef();
+    LOG_MESSAGE("\n");
+    pointer_to_const();
+    LOG_MESSAGE("\n");
+    pointer_to_volatile();
+    LOG_MESSAGE("\n");
+    pointer_to_restrict();
+    LOG_MESSAGE("\n");
+    pointer_to_static();
+    LOG_MESSAGE("\n");
+    pointer_to_extern();
+    LOG_MESSAGE("\n");
+    pointer_to_register();
+    LOG_MESSAGE("\n");
+    LOG_MESSAGE("====================================\n");
     return 0;
 }
