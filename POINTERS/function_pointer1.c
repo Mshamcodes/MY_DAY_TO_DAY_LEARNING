@@ -46,7 +46,7 @@ int main()
     fun_ptr1 = displaymyName; // assign the address of the function to the function pointer
     fun_ptr1(); // call the function using the function pointer 
 
-    fun_ptr = &sum; // assign the address of the function to the function pointer
+    fun_ptr = sum; // assign the address of the function to the function pointer
     int a = 5, b = 10; // variables to store the numbers
     int result = fun_ptr(a, b); // call the function using the function pointer
     printf("The sum of %d and %d is %d\n", a, b, result); // print the result
