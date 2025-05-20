@@ -83,6 +83,29 @@ struct node * insertNodeAtEnd(struct node * head, int newData)
     return head;
 }
 
+// Function to insert a new node after a given node
+struct node * insertNodeAfter(struct node * prevNode, int newData)
+{
+    // Check if the given previous node is NULL
+    if (prevNode == NULL)
+    {
+        printf("The given previous node cannot be NULL\n");
+        return NULL;
+    }
+
+    // Allocate memory for the new node
+    struct node * newNode = (struct node*)malloc(sizeof(struct node));
+    newNode->data = newData;
+
+    // Make the new node point to the next of the previous node
+    newNode->next = prevNode->next;
+
+    // Make the previous node point to the new node
+    prevNode->next = newNode;
+
+    return newNode;
+}
+
 int main()
 {
     // Create the head node 
@@ -129,7 +152,7 @@ int main()
     LinkedListTraversal(head);
 
     // Insert a new node at between the list
-    head = insertNodeInBetween(head, 10, 2);                // Insert 5 at index 2
+    head = insertNodeInBetween(head, 10, 2);                // Insert 10 at index 2
 
     printf("Linked List after insertion at index 2:\n");
     // Print the updated linked list after insertion at index 2
@@ -139,6 +162,13 @@ int main()
     head = insertNodeAtEnd(head, 5);                        // Insert 5 at the end
 
     // Print the updated linked list after insertion at the end of node
+    LinkedListTraversal(head);
+
+    // Insert a new node after a given node
+    head = insertNodeAfter(third, 20);                      // Insert 20 after the third node
+    printf("Linked List after insertion after third node:\n");
+
+    // Print the updated linked list after insertion after a given node
     LinkedListTraversal(head);
 
     return 0;
