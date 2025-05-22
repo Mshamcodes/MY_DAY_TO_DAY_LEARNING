@@ -30,7 +30,7 @@ struct node * insertNodeAtStart(struct node * head, int newData)
     newNode->data = newData;
     // Make the new node point to the current head
     newNode->next = head;
-
+    
     return newNode; // Return the new head
 }
 
@@ -173,4 +173,6 @@ int main()
 
     return 0;
 }
+
+
 

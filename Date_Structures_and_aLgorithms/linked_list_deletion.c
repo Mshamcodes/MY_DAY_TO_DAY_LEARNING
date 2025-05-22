@@ -31,8 +31,8 @@ struct node * deleteNodeatFirst(struct node* head)
     }
 
     struct node* temp = head;
-    head = head->next; // Move the head to the next node
-    free(temp); // Free the memory of the deleted node
+    head = head->next;              // Move the head to the next node
+    free(temp);                     // Free the memory of the deleted node
     return head;
 }
 
@@ -46,11 +46,21 @@ struct node * deleteNodeatBetween(struct node * head, int index_pos)
         printf("The linked list is empty.\n");
         return NULL;
     }
+
+    // If the position is invalid
+    if(index_pos <= 0)
+    {
+        printf("Invalid position.\n");
+        return head;
+    }
+
+    // If the position is 1, delete the first node
     if(index_pos == 1)
     {
         // If deleting the first node, use deleteNodeatFirst
         return deleteNodeatFirst(head);
     }
+    
     struct node* prev = head;
     struct node* curr = head->next;
 
@@ -119,7 +129,7 @@ int main()
     printf("After deletion:\n");
 
     // Print the linked list after deletion
-    linkedListTraversal(head);
+    linkedListTraversal(head);  
 
     // Delete the node at position 2
     head = deleteNodeatBetween(head, 2);
