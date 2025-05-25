@@ -6,7 +6,7 @@
 // Example for array traversal in C
 // Objective:
 // Write a function to perform linear search in an array
-void linear_search(int arr[], int size, int target)
+void array_traversal(int arr[], int size, int target)
 {
     for (int i = 0; i < size; i++)
     {
@@ -40,8 +40,8 @@ int main()
     }
 
     printf("\n");
-    // Call the linear search function to find the element 4
-    linear_search(my_arr, n_size, 4); // Call the linear search function to find the element 4
+    // Call the array traversal function to find the element 4
+    array_traversal(my_arr, n_size, 4); // Call the array traversal function to find the element 4
     return 0;
 
 }

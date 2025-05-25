@@ -15,8 +15,7 @@ void doublyLinkedListTraversal(struct node *ptr)
 {
     printf("Doubly linked list Traversal:\n");
     while(ptr != NULL)
-    {
-        ptr->prev = ptr->prev; // Link the previous node    
+    {        
         printf("Element: %d\n", ptr->data); // Print the current node's data
         ptr = ptr->next; // Move to the next node
     }
@@ -31,13 +30,15 @@ void insertAtStart(struct node **head, int newData)
     newNode->data = newData;
 
     // Make the next of the new node as head and previous as NULL
-    newNode->next = *head;
+    newNode->next = *head;    // The main difference is the need to update the prev pointer in a doubly linked list, which is not present in a singly linked list. Otherwise, the logic for linking the new node to the current head is similar.
     newNode->prev = NULL;
-
+    
     // Change prev of head node to new node
     if (*head != NULL)
+    {
         (*head)->prev = newNode;
-
+    }
+    
     // Move the head to point to the new node
     *head = newNode;
 }
@@ -62,7 +63,9 @@ void insertAtEnd(struct node **head, int newData)
 
     // Otherwise, traverse to the last node
     while (last->next != NULL)
+    {
         last = last->next;
+    }
 
     // Change next of last node
     last->next = newNode;
