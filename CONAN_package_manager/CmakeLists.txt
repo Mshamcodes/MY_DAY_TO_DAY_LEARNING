@@ -1,0 +1,7 @@
+# THIS IS MY CMAKEFILE for compiling the project
+
+cmake_minimum_required(VERSION 3.15)
+project(MyProject C)
+
+add_executable(my_app main.c)
+# ... add other sources/libraries as needed
