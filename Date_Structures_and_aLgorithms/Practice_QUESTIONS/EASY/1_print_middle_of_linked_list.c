@@ -11,6 +11,18 @@ struct node{
     struct node *next;
 };
 
+// Function to do linked list traversal
+void LinkedListTraversal(struct node* ptr)
+{
+    printf("Linked List Traversal:\n");
+    while (ptr != NULL)
+    {
+        printf("Element: %d\n", ptr->data);
+        ptr = ptr->next;
+    }
+    printf("End of Linked List\n");
+}
+
 // Function to find the length of the Linked List
 int print_length_of_linked_List(struct node *head)
 {
@@ -19,6 +31,7 @@ int print_length_of_linked_List(struct node *head)
     {
         length++;
         head = head->next;
+
     }
     printf("Length of Linked List: %d\n", length);
 
@@ -128,14 +141,18 @@ int main()
     // sixth->data = 6;
     // sixth->next = NULL;
 
+    LinkedListTraversal(head);
+
     // Print the middle of the linked list
     print_middle_of_linked_list(head);
 
     // Delete the middle node
     delete_middle_node(head);
 
+    LinkedListTraversal(head);
     // Free the allocated memory
     return 0;
 
 }
+
 

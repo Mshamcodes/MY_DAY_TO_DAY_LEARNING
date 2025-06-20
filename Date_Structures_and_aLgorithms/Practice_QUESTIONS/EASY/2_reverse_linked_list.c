@@ -95,6 +95,7 @@ struct node* createNode(int data)
     newNode->next = NULL;
     return newNode;
 }
+
 // Function to create a new doubly linked node
 struct dnode* createDoublyNode(int data)
 {
