@@ -1,4 +1,4 @@
-// UNderstanding the stack data structure: A stack is a linear data structure that follows the Last In First Out (LIFO) principle, meaning the last element added to the stack is the first one to be removed. It can be implemented using arrays or linked lists.
+// Understanding the stack data structure: A stack is a linear data structure that follows the Last In First Out (LIFO) principle, meaning the last element added to the stack is the first one to be removed. It can be implemented using arrays or linked lists.
 // Two main operations are performed on a stack:
 // 1. Push: Add an element to the top of the stack.
 // 2. Pop: Remove the top element from the stack.
@@ -36,8 +36,8 @@ void push(struct stack *s, int value)
         printf("Stack Overflow! Cannot push %d onto the stack.\n", value);
         return;
     }
-    s->top++;
-    s->arr[s->top] = value;                                             // Increment top and add the value to the stack
+    s->top++;                                                           // Increment the top index
+    s->arr[s->top] = value;                                             // Add the value to the stack
     printf("Pushed %d onto the stack.\n", value);
 }
 
@@ -49,7 +49,7 @@ int pop(struct stack *s)
         printf("Stack Underflow! Cannot pop from an empty stack.\n");
         return -1;                                                      // Return -1 to indicate the stack is empty
     }
-    int poppedValue = s->arr[s->top];                                   // Get the top value
+    int poppedValue = s->arr[s->top];                                   // Retrieve the top element from the stack
     s->top--;                                                           // Decrement the top index
     printf("Popped %d from the stack.\n", poppedValue);
     return poppedValue;
@@ -90,13 +90,12 @@ int main()
     push(s, 30);
     push(s, 40);
     
-
     printStack(s);                                                      // Print the current elements in the stack after pushing
     printf("Is the stack empty? %s\n", isEmpty(s) ? "Yes" : "No");
     printf("Is the stack full? %s\n", isFull(s) ? "Yes" : "No");
 
     // Pop some elements from the stack
-    pop(s); // Pop the tp element from the stack
+    pop(s); // Pop the top element from the stack
     pop(s); // Pop another element from the stack
 
     printStack(s);                                                      // Print the current elements in the stack after popping

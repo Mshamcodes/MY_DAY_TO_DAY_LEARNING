@@ -7,6 +7,7 @@
 bool getBit(int num , int i)
 {
     return ((num & (1 << i)) != 0);
+
 }
 
 // function used for setBit
@@ -21,6 +22,7 @@ int clearBit(int num, int i)
 {
     int mask = ~(1 << i);
     return num & mask;
+
 }
 
 
@@ -43,5 +45,6 @@ int main()
     printf("The %dth bit of %d is %d\n", i, num, updateBit(num, i, v));
     return 0;
 }
+
 
 

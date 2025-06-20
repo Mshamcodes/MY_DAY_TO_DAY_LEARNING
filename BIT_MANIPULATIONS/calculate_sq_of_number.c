@@ -9,6 +9,7 @@ void calculate_square(int num)
     for (int i = 0; i < num; i++) 
     {
         square += num; // Add num to itself num times
+
     }
     printf("Square of %d is %d\n", num, square);
 }

@@ -29,7 +29,9 @@ void printCircularLinkedList(struct node* head)
     {
         return;
     }
+
     struct node* current = head;
+
     do 
     {
         printf("%d -> ", current->data);

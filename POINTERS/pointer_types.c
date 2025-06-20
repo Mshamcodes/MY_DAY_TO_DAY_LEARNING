@@ -20,7 +20,7 @@
 // 18. Pointer to static - stores the address of a static, it is used to access the members of a static using a pointer
 // 19. Pointer to extern - stores the address of an extern, it is used to access the members of an extern using a pointer
 // 20. Pointer to register - stores the address of a register, it is used to access the members of a register using a pointer
-
+// 21. Dangling pointer - stores the address of a variable that has been freed, it is used to access the members of a dangling pointer using a pointer
 // BONUS : Pointer to dangling pointer - stores the address of a dangling pointer, it is used to access the members of a dangling pointer using a pointer
 
 #include <stdio.h>
@@ -131,6 +131,7 @@ void pointer_to_pointer()
     LOG_MESSAGE("Pointer to Pointer: Address of a = %p\n", (void *)&num);
     LOG_MESSAGE("Pointer to Pointer: Address of pp = %p\n", (void *)&ptr_to_ptr);    
     LOG_MESSAGE("Pointer to Pointer: Address of p = %p\n", (void *)&ptr);
+    
 }
 
 // Function for Pointer to structure 
@@ -252,26 +253,30 @@ void pointer_to_static()
 }
 
 // Function to demonstrate pointer to extern
-void pointer_to_extern() 
-{
-    LOG_MESSAGE("Pointer to Extern Example\n");
-    extern int num; // Declare an extern variable
-    extern int *ptr; // Pointer to extern variable
-    LOG_MESSAGE("Pointer to Extern: Value = %d, Address = %p\n", *ptr, (void *)ptr);
-    // *ptr = 20; // Error: cannot modify value of extern variable
-}
+// void pointer_to_extern() 
+// {
+//     LOG_MESSAGE("Pointer to Extern Example\n");
+//     extern int num; // Declare an extern variable
+//     extern int *ptr; // Pointer to extern variable
+//     LOG_MESSAGE("Pointer to Extern: Value = %d, Address = %p\n", *ptr, (void *)ptr);
+//     // *ptr = 20; // Error: cannot modify value of extern variable
+// }
 
-// Function to demonstrate pointer to register
-void pointer_to_register() 
-{
-    LOG_MESSAGE("Pointer to Register Example\n");
-    register int num = 10; // Declare a register variable
-    register int *ptr = &num; // Pointer to register variable
-    LOG_MESSAGE("Pointer to Register: Value = %d, Address = %p\n", *ptr, (void *)ptr);
-    // *ptr = 20; // Error: cannot modify value of register variable
-}
+// // Function to demonstrate pointer to register
+// void pointer_to_register() 
+// {
+//     LOG_MESSAGE("Pointer to Register Example\n");
+//     register int num = 10; // Declare a register variable
+//     register int *ptr = &num; // Pointer to register variable
+//     LOG_MESSAGE("Pointer to Register: Value = %d, Address = %p\n", *ptr, (void *)ptr);
+//     // *ptr = 20; // Error: cannot modify value of register variable
+// }
 
 // Function to demonstrate dangling pointer 
+// A dangling pointer is a pointer that points to a memory location that has been freed or deallocated.
+// Accessing a dangling pointer can lead to undefined behavior, as the memory location may no longer hold valid data.
+// In this example, we will create a dangling pointer by freeing the memory allocated to it and then trying to access it.
+// Note: This is just for demonstration purposes. In practice, you should avoid using dangling pointers.
 void dangling_pointer()
 {
     int *ptr = (int *)malloc(sizeof(int));
@@ -320,10 +325,11 @@ int main()
     LOG_MESSAGE("\n");
     pointer_to_static();
     LOG_MESSAGE("\n");
-    pointer_to_extern();
+    // pointer_to_extern();
     LOG_MESSAGE("\n");
-    pointer_to_register();
-    LOG_MESSAGE("\n");
+    // pointer_to_register();
+    // LOG_MESSAGE("\n");
     LOG_MESSAGE("====================================\n");
     return 0;
 }
+
