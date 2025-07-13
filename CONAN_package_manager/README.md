@@ -1,45 +1,97 @@
-Building the Project with Conan and CMake
+# Building the Project with Conan and CMake
 
+This guide explains how to build your C/C++ project using Conan for dependency management and CMake for building, specifically on Windows with MinGW-w64.
 
-1. Install Prerequisites
+---
 
-    Install Conan (Python package manager for C/C++ dependencies).
-    Install CMake.
-    Install MinGW-w64 (for Windows, 64-bit recommended).
+## Prerequisites
 
-2. Create a New Conan Profile
-    A Conan profile defines your compiler, architecture, and build settings.
+- **Python** (for Conan)
+- **Conan** (Python package manager for C/C++ dependencies)
+- **CMake**
+- **MinGW-w64** (for Windows, 64-bit recommended)
 
-    conan profile new myprofile --detect
-    conan profile update settings.arch=x86_64 myprofile
-    conan profile update settings.compiler.libcxx=libstdc++11 myprofile
+---
 
-    Replace myprofile with your desired profile name.
+## 1. Install Prerequisites
 
-    Eg:
-        conan profile new MSHAMGI_4 --detect
+Install Conan:
+```sh
+pip install conan
+```
 
-3. Install Dependencies with Conan
-    Navigate to your project directory (where conanfile.py or conanfile.txt is located):
+Install CMake:  
+[Download from https://cmake.org/download/](https://cmake.org/download/)
 
-    conan install . --profile=myprofile --build=missing
+Install MinGW-w64:  
+[Download from https://www.mingw-w64.org/downloads/](https://www.mingw-w64.org/downloads/)
 
-    Eg:
-        conan install . --profile=MSHAMGI_4 --build=missing
+---
 
-4. Run the Application
-    After building, run your executable (e.g., my_app.exe):
+## 2. Create a New Conan Profile
 
-    cd build
+A Conan profile defines your compiler, architecture, and build settings.
 
-    Run command -> 
-        .\my_app.exe
+```sh
+conan profile new myprofile --detect
+conan profile update settings.arch=x86_64 myprofile
+conan profile update settings.compiler.libcxx=libstdc++11 myprofile
+```
+Replace `myprofile` with your desired profile name.
 
+**Example:**
+```sh
+conan profile new MSHAMGI_4 --detect
+```
 
-Notes:
+---
 
-    -> Make sure your CMakeLists.txt is compatible with Conan 2.x (do not use conan_basic_setup () or conanbuildinfo.cmake).
+## 3. Install Dependencies with Conan
 
-    -> Your main.c (or other source files) should be present in the correct directory as referenced in CMakeLists.txt.
+Navigate to your project directory (where `conanfile.py` or `conanfile.txt` is located):
 
-    -> If you change compilers or environments, update your Conan profile accordingly.
+```sh
+conan install . --profile=myprofile --build=missing
+```
+
+**Example:**
+```sh
+conan install . --profile=MSHAMGI_4 --build=missing
+```
+
+---
+
+## 4. Build the Project with CMake
+
+```sh
+cmake -S . -B build
+cmake --build build
+```
+
+---
+
+## 5. Run the Application
+
+After building, run your executable (e.g., `my_app.exe`):
+
+```sh
+cd build
+.\my_app.exe
+```
+
+---
+
+## Notes
+
+- **CMakeLists.txt:**  
+  Make sure your `CMakeLists.txt` is compatible with Conan 2.x (do **not** use `conan_basic_setup()` or `conanbuildinfo.cmake`).
+
+- **Source Files:**  
+  Your `main.c` (or other source files) should be present in the correct directory as referenced in `CMakeLists.txt`.
+
+- **Changing Compilers/Environments:**  
+  If you change compilers or environments, update your Conan profile accordingly.
+
+---
+
+Happy Coding!
