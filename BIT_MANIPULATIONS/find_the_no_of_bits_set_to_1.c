@@ -2,11 +2,11 @@
 
 #include <stdio.h>
 
-unsigned int countSetBits(unsigned int n) {
+unsigned int countSetBits(unsigned int num) {
     unsigned int count = 0;
-    while (n) {
-        count += n & 1; // Increment count if the last bit is 1
-        n >>= 1;        // Right shift n to check the next bit
+    while (num) {
+        count += num & 1; // Increment count if the last bit is 1
+        num = num >>= 1;        // Right shift num to check the next bit
     }
     return count;
 }
@@ -18,6 +18,6 @@ int main() {
 
     unsigned int result = countSetBits(number);
     printf("Number of bits set to 1 in %u is: %u\n", number, result);
-
+    
     return 0;
 }
