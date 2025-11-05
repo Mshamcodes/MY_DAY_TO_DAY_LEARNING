@@ -1,0 +1,37 @@
+// QUESTION 3: Swap bits at given positions in a number
+
+#include <stdio.h>
+
+// Function to swap bits at position i and j in number num
+unsigned int swapBits(unsigned int num, int i, int j) 
+{
+    // Extract i-th and j-th bits
+    unsigned int bit_i = (num & (1 << i));
+    unsigned int bit_j = (num & (1 << j));
+    
+    // If they are different, flip both
+    if (bit_i != bit_j)
+    {
+        // Use of XOR logic to swap the bits 
+        num ^= (1 << i);
+        num ^= (1 << j);
+    }
+    return num;
+}
+
+int main() 
+{
+    unsigned int number;
+    int i, j;
+
+    printf("Enter a positive integer: ");
+    scanf("%u", &number);
+
+    printf("Enter the two bit positions to swap (0-based): ");
+    scanf("%d %d", &i, &j);
+
+    unsigned int result = swapBits(number, i, j);
+    printf("Number after swapping bits at position %d and %d: %u\n", i, j, result);
+
+    return 0;
+}
