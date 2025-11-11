@@ -30,7 +30,7 @@ int divison(int a, int b)
 }
 
 // Function to display my name
-void displaymyName()
+void displaymyName(void)
 {
     printf("My name is Mahadev GI. I love to learn C programming.\n"); // print the text
 }
@@ -40,7 +40,7 @@ void displaymyName()
 // Function to demonstrate the use of function pointers
 int main()
 {
-    void (*fun_ptr1)(); // function pointer declaration
+    void (*fun_ptr1)(void); // function pointer declaration
     int (*fun_ptr)(int, int); // function pointer declaration
     
     fun_ptr1 = displaymyName; // assign the address of the function to the function pointer
@@ -52,8 +52,8 @@ int main()
     printf("The sum of %d and %d is %d\n", a, b, result); // print the result
 
     int dereferenced_result = (*fun_ptr)(10, 10); // dereference the function pointer and call the function
-    
-    printf("The sum of %d and %d is %d\n", a, b, dereferenced_result); // print the result
+
+    printf("Dereferenced: The sum of %d\n", dereferenced_result); // print the result
 
 
     // Function pointer array to store the addresses of the functions

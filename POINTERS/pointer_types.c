@@ -36,6 +36,7 @@ void integer_pointer()
     int my_num = 10;  // Declare an integer variable
     int *p = &my_num; // Pointer to integer variable
     LOG_MESSAGE("Integer Pointer: Value = %d, Address = %p\n", *p, (void *)p);
+    LOG_MESSAGE("Sizeof int pointer %u\n", sizeof(p));
 
 }
 
@@ -46,6 +47,7 @@ void character_pointer()
     char character = 'A'; // Declare a character variable
     char *ptr = &character; // Pointer to character variable
     LOG_MESSAGE("Character Pointer: Value = %c, Address = %p\n", *ptr, (void *)ptr);
+    LOG_MESSAGE("Sizeof CHAR pointer %u\n", sizeof(ptr));
 }
 
 
@@ -171,7 +173,7 @@ void pointer_to_union()
     my_union_obj.percentage = 90.0f; // Assign to `percentage`           // not if I assign the percentage before char then the union will override the value of percentage with the value of char name. the last assigned value will be stored in the union. 
     LOG_MESSAGE("Pointer to Union: percentage = %.2f\n", ptr->percentage);   
 
-    LOG_MESSAGE("Pointer to Union: Address of union = %p\n", sizeof(ptr));
+    LOG_MESSAGE("Pointer to Union: Size of pointer = %zu\n", sizeof(ptr));
 }
 
 // function for pointer to enum
@@ -252,26 +254,6 @@ void pointer_to_static()
     // *ptr = 20; // Error: cannot modify value of static variable
 }
 
-// Function to demonstrate pointer to extern
-// void pointer_to_extern() 
-// {
-//     LOG_MESSAGE("Pointer to Extern Example\n");
-//     extern int num; // Declare an extern variable
-//     extern int *ptr; // Pointer to extern variable
-//     LOG_MESSAGE("Pointer to Extern: Value = %d, Address = %p\n", *ptr, (void *)ptr);
-//     // *ptr = 20; // Error: cannot modify value of extern variable
-// }
-
-// // Function to demonstrate pointer to register
-// void pointer_to_register() 
-// {
-//     LOG_MESSAGE("Pointer to Register Example\n");
-//     register int num = 10; // Declare a register variable
-//     register int *ptr = &num; // Pointer to register variable
-//     LOG_MESSAGE("Pointer to Register: Value = %d, Address = %p\n", *ptr, (void *)ptr);
-//     // *ptr = 20; // Error: cannot modify value of register variable
-// }
-
 // Function to demonstrate dangling pointer 
 // A dangling pointer is a pointer that points to a memory location that has been freed or deallocated.
 // Accessing a dangling pointer can lead to undefined behavior, as the memory location may no longer hold valid data.
@@ -325,11 +307,93 @@ int main()
     LOG_MESSAGE("\n");
     pointer_to_static();
     LOG_MESSAGE("\n");
-    // pointer_to_extern();
+    dangling_pointer();
     LOG_MESSAGE("\n");
-    // pointer_to_register();
-    // LOG_MESSAGE("\n");
+
     LOG_MESSAGE("====================================\n");
     return 0;
 }
 
+
+// OUTPUT:
+
+// Pointer Types in C
+// ====================================
+// Integer Pointer Example
+// Integer Pointer: Value = 10, Address = 000000000061FE14
+
+// Character Pointer Example
+// Character Pointer: Value = A, Address = 000000000061FE17
+
+// Float Pointer Example
+// Float Pointer: Value = 3.14, Address = 000000000061FE14
+// Size of float pointer: 8 bytes
+// Size of float_val: 4 bytes
+// Size of float pointer: 8 bytes
+// Size of float: 4 bytes
+
+// Double Pointer Example
+// Double Pointer: Value = 6.28, Address = 000000000061FE10
+// Size of double pointer: 8 bytes
+// Size of double_val: 8 bytes
+// Size of double pointer: 8 bytes
+// Size of double: 8 bytes
+
+// Void Pointer Example
+// Void Pointer: Address = 000000000061FE14
+// Void Pointer: Value = 10
+// Size of void pointer: 8 bytes
+
+// Function Pointer Example
+// Function Pointer: Function called using pointer
+
+// Array Pointer Example
+// Array Pointer: First element = 1, Address = 000000000061FE04
+// Array Pointer: First element = 6422020, Address = 000000000061FE04
+// Array Pointer: Second element = 2, Address = 000000000061FE08
+// Array Pointer: Third element = 3, Address = 000000000061FE0C
+// Size of array pointer: 8 bytes
+// Size of array: 12 bytes
+// Size of array pointer: 8 bytes
+
+// Pointer to Pointer Example
+// Pointer to Pointer: Value = 10
+// Pointer to Pointer: Address of p = 000000000061FE1C
+// Pointer to Pointer: Address of a = 000000000061FE1C
+// Pointer to Pointer: Address of pp = 000000000061FE08
+// Pointer to Pointer: Address of p = 000000000061FE10
+
+// Pointer to Structure Example
+// Pointer to Structure: num = 10, name = Mahadev, percentage = 90.50
+// Pointer to Union Example
+// Pointer to Union: num = 10
+// Pointer to Union: name = Mahadev
+// Pointer to Union: percentage = 90.00
+// Pointer to Union: Address of union = 0000000000000008
+
+// Pointer to Enum Example
+// Pointer to Enum: Value = 0, Address = 000000000061FE04
+// Pointer to Enum: Value = 1, Address = 000000000061FE00
+// Size of enum pointer: 8 bytes
+// Size of enum: 4 bytes
+// Pointer to Enum: Value = 2, Address = 000000000061FDFC
+
+// Pointer to Typedef Example
+// Pointer to Typedef: num = 10, name = Mahadev, percentage = 90.50
+
+// Pointer to Const Example
+// Pointer to Const: Value = 10, Address = 000000000061FE14
+
+// Pointer to Volatile Example
+// Pointer to Volatile: Value = 10, Address = 000000000061FE14
+
+// Pointer to Restrict Example
+// Pointer to Restrict: Value = 10, Address = 000000000061FE14
+
+// Pointer to Static Example
+// Pointer to Static: Value = 10, Address = 0000000000404018
+
+// Dangling Pointer: Value = 10, Address = 0000000000B524A0
+
+
+// ====================================

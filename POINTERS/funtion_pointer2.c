@@ -33,10 +33,10 @@ int main()
     func_ptr(arr, size);
 
 
-    // int (*ptr)[5] = &arr; // Pointer to an array of 5 integers
-    // print_array(*ptr, size); // Dereference the pointer to get the array
+    int (*ptr)[5] = &arr; // Pointer to an array of 5 integers
+    print_array(*ptr, size); // Dereference the pointer to get the array
 
-    find_size(&arr); // Call the function to find the size of the array
+    // find_size(&arr); // Call the function to find the size of the array
 
     // Optional: Print the size of the pointer and the array
     // printf("Size of pointer to array: %zu bytes\n", sizeof(ptr)); // Size of pointer to array
