@@ -31,6 +31,8 @@ int binary_search(int arr[], int size, int target)
     return -1;                              // Element not found
 }
 
+
+
 int main()
 {
     int my_arr[5] = {10, 20 , 30 , 40, 50};   // Declare an array of integers

@@ -5,8 +5,8 @@
 
 // Example for array traversal in C
 // Objective:
-// Write a function to perform linear search in an array
-void array_traversal(int arr[], int size, int target)
+// Write a function to perform linear search in an array and find the number of elements in the array.
+void find_number_using_array_traversal(int arr[], int size, int target)
 {
     for (int i = 0; i < size; i++)
     {
@@ -27,21 +27,21 @@ int main()
     printf("The size of the array is: %d\n", n_size);
 
     // Traversing the array using linear traversal
+    printf("Array linear traversal\n");
     for(int i = 0; i < n_size; i++)
     {
-        printf("Array linear traversal - The value of the array at index %d is: %d\n", i, my_arr[i]);
+        printf("The value of the array at index %d is: %d\n", i, my_arr[i]);
     }
     printf("\n");
 
+    // Call the array traversal function to find the element 4
+    find_number_using_array_traversal(my_arr, n_size, 4); // Call the array traversal function to find the element 4
+
+    printf("Array reverse traversal\n");
     // Traversing the array using reverse traversal
     for(int i = n_size - 1; i >= 0; i--)
     {
-        printf("Array reverse traversal - The value of the array at index %d is: %d\n", i, my_arr[i]);
+        printf("The value of the array at index %d is: %d\n", i, my_arr[i]);
     }
-
-    printf("\n");
-    // Call the array traversal function to find the element 4
-    array_traversal(my_arr, n_size, 4); // Call the array traversal function to find the element 4
     return 0;
-
 }
