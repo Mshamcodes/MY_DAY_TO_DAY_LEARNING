@@ -22,16 +22,13 @@ struct node* createNode(int data)
 }
 
 // Function to print the circular linked list
-// NOTE: This function should be used carefully so we are able to identify the output as circular linked list
 void printCircularLinkedList(struct node* head) 
 {
     if (head == NULL) 
     {
         return;
     }
-
     struct node* current = head;
-
     do 
     {
         printf("%d -> ", current->data);
@@ -42,16 +39,18 @@ void printCircularLinkedList(struct node* head)
 }
 
 
-// Function to convert a singly linked list to a circular linked list using recursion
-// void convertSingleToCircularLinkedListRecursive(struct node* head, struct node* current) 
-// {
-//     if (current->next == NULL) 
-//     {
-//         current->next = head; // Link the last node to the head to make it circular
-//         return;
-//     }
-//     convertSingleToCircularLinkedListRecursive(head, current->next);
-// }
+// Function to print the singly linked list
+void printSingleLinkedList(struct node* head)
+{
+    struct node* current = head;
+    while(current != NULL)
+    {
+        printf("%d -> ", current->data);
+        current = current->next;
+    }
+    printf("NULL\n");
+}
+
 
 // Function to convert a singly linked list to a circular linked list using iteration
 struct node* convertSingleToCircularLinkedList(struct node* head) 
@@ -80,9 +79,9 @@ int main()
     head->next->next = createNode(3);
     head->next->next->next = createNode(4);
 
-
+    
     printf("Original Singly Linked List:\n");
-    printCircularLinkedList(head);
+    printSingleLinkedList(head);
 
     // Convert to circular linked list
     head = convertSingleToCircularLinkedList(head);

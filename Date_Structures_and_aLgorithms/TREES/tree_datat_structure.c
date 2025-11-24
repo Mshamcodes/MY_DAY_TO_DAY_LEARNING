@@ -25,7 +25,7 @@ struct TreeNode* createNode(int data)
     newNode->right = NULL;
     return newNode;
 }
-
+    
 /*
  * Function: insertNode
  * --------------------

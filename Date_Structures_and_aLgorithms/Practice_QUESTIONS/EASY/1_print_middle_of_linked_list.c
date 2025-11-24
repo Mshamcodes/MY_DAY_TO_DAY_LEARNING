@@ -112,6 +112,25 @@ void delete_middle_node(struct node *head)
     free(middle_node);
 }
 
+// Detedt middle of linked list using Floyd's method
+void detectMiddleOfLinkedList(struct node *head)
+{
+    struct node *slow = head;
+    struct node *fast = NULL;
+
+    while(fast != NULL && fast->next != NULL)
+    {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    if(slow == fast)
+    {
+        return slow;
+    }
+    printf("the middle of the linked list %d\n", slow->data, fast->data);
+    
+}
+
 // Driver code to test the function
 int main()
 {
@@ -151,6 +170,10 @@ int main()
 
     LinkedListTraversal(head);
     // Free the allocated memory
+
+    // Detect middle of linked list
+    detectMiddleOfLinkedList(head);
+
     return 0;
 
 }

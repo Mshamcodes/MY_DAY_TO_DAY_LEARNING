@@ -41,10 +41,6 @@ void deleteNode(struct node **head, struct node *delNode)
     {
         delNode->next->prev = delNode->prev;
     }
-    if (delNode->next != NULL)
-    {
-        delNode->next->prev = delNode->prev;
-    }
 
     // Change prev only if the node to be deleted is NOT the first node
     if (delNode->prev != NULL)

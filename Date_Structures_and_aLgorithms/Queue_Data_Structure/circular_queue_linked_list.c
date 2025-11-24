@@ -12,9 +12,6 @@ struct Queue {
     struct Node *front, *rear;
 };
 
-
-struct Node* createNode(int newdata);
-
 // Function to insert element in a Circular queue
 void enQueue(struct Queue* q, int value) 
 {

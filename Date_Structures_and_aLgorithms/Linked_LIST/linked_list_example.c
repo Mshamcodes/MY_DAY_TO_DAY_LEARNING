@@ -66,17 +66,18 @@ struct node* elementInsertInBetween(struct node *head, int newData, int index){
     struct node *temp = head;
     int increament = 0;
 
+    // Traverse to the node just before the desired index
     while(increament != index - 1)
     {
         temp = temp->next;                                  // Move to the next node
         increament++;                                       // Increment the counter
     }
 
-    newNode->data = newData;
-    newNode->next = temp->next;
-    temp->next = newNode;
+    newNode->data = newData;                                // Assign data to the new node
+    newNode->next = temp->next;                             // Link the new node to the next node
+    temp->next = newNode;                                   // Link the previous node to the new node
 
-    return head;
+    return head; 
 
 }
 
@@ -120,12 +121,12 @@ struct node* deleteNodeatEnd(struct node * head)
     // Traverse to the last node
     while(temp->next != NULL)
     {
-        prev = temp;
-        temp = temp->next;
+        prev = temp;                                  // Keep track of the previous node
+        temp = temp->next;                            // Move to the next node
     }
 
-    prev->next = NULL; // Unlink the last node
-    free(temp);       // Free the memory of the deleted node
+    prev->next = NULL;                                // Unlink the last node
+    free(temp);                                       // Free the memory of the deleted node
 
     return head;
 }
@@ -173,9 +174,41 @@ struct node* deleteNodeatBetween(struct node * head, int index_pos)
     }
 
     prev->next = curr->next; // Link the previous node to the next node
-    free(curr); // Free the memory of the deleted node
+    free(curr);              // Free the memory of the deleted node
     return head;
 }
+
+struct node* reverseLinkedList(struct node* head)
+{
+    struct node* prev = NULL;
+    struct node* current = head;
+    struct node* next = NULL;
+
+    while(current != NULL)
+    {
+        next = current->next;                         // Store the next node
+        current->next = prev;                         // Reverse the current node's pointer
+        prev = current;                               // Move pointers one position ahead
+        current = next;                               // Move to the next node
+    }
+    return prev;
+}
+
+// Function to print the middle of the Linked List
+struct ListNode* middleNode(struct ListNode* head) 
+{
+    struct ListNode* slow = head;
+    struct ListNode* fast = NULL;
+
+    while (fast != NULL && fast->next != NULL) {
+        slow = slow->next;                           // Move slow pointer by one
+        fast = fast->next->next;                     // Move fast pointer by two
+    }
+
+    return slow;                                    // Slow pointer is now at the middle node
+}
+
+
 
 int main()
 {
@@ -226,6 +259,10 @@ int main()
     linkedListTraversal(head);
 
     head = deleteNodeatBetween(head, 3);
+
+    linkedListTraversal(head);
+
+    head = reverseLinkedList(head);
 
     linkedListTraversal(head);
 

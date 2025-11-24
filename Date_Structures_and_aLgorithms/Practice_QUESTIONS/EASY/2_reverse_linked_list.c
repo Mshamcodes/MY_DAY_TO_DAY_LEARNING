@@ -163,3 +163,35 @@ int main()
 
     return 0;
 }
+
+// Given the head of a singly linked list and two integers left and right where left <= right, reverse the nodes of the list from position left to position right, and return the reversed list.
+struct node* reverseBetween(struct node* head, int left, int right) {
+    if (head == NULL || left == right) {
+        return head; // No need to reverse if list is empty or left equals right
+    }
+
+    struct node* dummy = (struct node*)malloc(sizeof(struct node));
+    dummy->next = head;
+    struct node* prev = dummy;
+
+    // Move prev to the node before the left position
+    for (int i = 1; i < left; i++) {
+        prev = prev->next;
+    }
+
+    struct node* current = prev->next;
+    struct node* next = NULL;
+
+    // Reverse the sublist from left to right
+    for (int i = 0; i < right - left; i++) {
+        next = current->next;
+        current->next = next->next;
+        next->next = prev->next;
+        prev->next = next;
+    }
+
+    head = dummy->next;
+    free(dummy);
+    return head;
+}
+

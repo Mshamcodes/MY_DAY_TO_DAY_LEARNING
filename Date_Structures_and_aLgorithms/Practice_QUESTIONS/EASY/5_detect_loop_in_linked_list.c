@@ -52,6 +52,30 @@ int detectLoopUsingFloydsMethod(struct node* head)
     return 0;                                           // No loop detected
 }
 
+// Detct loop 2 question in LEETCODE
+struct node* detectLoopinLinkedList_2(struct node* head) 
+{
+    struct node *slow = head, *fast = head;
+
+    while (fast != NULL && fast->next != NULL) 
+    {
+        slow = slow->next;                              // Move slow pointer by 1
+        fast = fast->next->next;                        // Move fast pointer by 2
+
+        if (slow == fast) 
+        {
+            slow = head;
+            while (slow != fast) 
+            {
+                slow = slow->next;                      // Move slow pointer by 1
+                fast = fast->next;                      // Move fast pointer by 1
+            }
+            return slow;                                   // Loop detected
+        }
+    }
+    return 0;                                           // No loop detected
+}
+
 
 // Function to remove the loop in the linked list
 void removeLoopUsingFloydsMethod(struct node* head) 
@@ -90,6 +114,16 @@ int main()
     if (detectLoopUsingFloydsMethod(head)) 
     {
         printf("Loop detected\n");
+    } 
+    else 
+    {
+        printf("No loop detected\n");
+    }
+
+    struct node* loopNode = detectLoopinLinkedList_2(head);
+    if (loopNode) 
+    {
+        printf("Loop detected at node with data: %d\n", loopNode->data);
     } 
     else 
     {
