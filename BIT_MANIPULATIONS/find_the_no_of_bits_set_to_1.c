@@ -5,7 +5,7 @@
 unsigned int countSetBits(unsigned int num) {
     unsigned int count = 0;
     while (num) {
-        count += num & 1; // Increment count if the last bit is 1
+        count += num & 1;       // Increment count if the last bit is 1
         num = num >>= 1;        // Right shift num to check the next bit
     }
     return count;
