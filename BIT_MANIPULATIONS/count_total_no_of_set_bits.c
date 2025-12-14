@@ -87,7 +87,7 @@ int main()
     while(temp != 0)
     {
         int set_bit = temp & 1;
-        if (set_bit == 1)   // if but is set to 1
+        if (set_bit == 1)   // if bit is set to 1
         {
             count++;    // increament the count
         } 
@@ -96,3 +96,16 @@ int main()
     printf("The newly printed binary number is: %d = %d", num, count);
     return 0;
 }
+
+
+
+// unsigned int set_bits_count(unsigned int num)
+// {
+//     unsigned int count = 0;
+//     while(num)
+//     {
+//         count += num & 1;
+//         num = num >> 1;
+//     }
+//     return count;
+// }
