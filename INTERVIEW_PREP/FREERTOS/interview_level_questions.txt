@@ -1,0 +1,150 @@
+INTERVIEW LEVEL QUESTIONS FOR FREERTOS
+
+
+Q1. Why is logging inside an ISR a bad design?
+
+ANSWER 
+
+Logging inside an ISR is unsafe because ISRs must be short, deterministic, and non-blocking. Logging APIs typically:
+
+Use locks or mutexes
+Allocate memory
+Access flash memory
+Take unpredictable time
+
+On ESP32, flash access during ISR execution can cause:
+
+Watchdog resets
+System crashes
+Missed interrupts
+
+Key line to say in interview:
+“ISRs should only capture the event and defer all processing to tasks. Logging violates ISR timing and safety rules.”
+
+
+Q2. What is Priority Inversion? Explain with a real example
+
+Priority inversion occurs when:
+
+A low-priority task holds a resource
+A high-priority task needs that resource and blocks
+A medium-priority task preempts the low-priority task
+As a result, the high-priority task waits longer than expected.
+
+Real ESP32 example:
+
+Low-priority task holds an I2C mutex
+High-priority BLE task waits for I2C
+Medium-priority logging task runs continuously
+BLE task gets blocked indefinitely
+
+
+
+Q3. Would you use malloc() in a FreeRTOS task?
+
+In production systems, dynamic allocation should be avoided at runtime.
+
+Reasons:
+
+Heap fragmentation
+Allocation failures after long uptime
+Non-deterministic execution time
+
+When it is acceptable:
+
+During system initialization
+Controlled allocation with static memory pools
+Using heap_caps_malloc() with strict rules
+
+Preferred approach:
+
+Static allocation
+Fixed-size buffers
+
+
+Q4. Why is logging inside an ISR dangerous on ESP32?
+
+✅ Correct Interview Answer
+
+Logging inside an ISR is dangerous because:
+ISRs must execute quickly and deterministically
+Logging is slow and non-deterministic
+ESP_LOGx uses flash memory
+During flash operations (erase/write), flash may be unavailable
+ISR running from IRAM calling flash code → crash or reset
+Logging APIs may block
+ISRs must never block or allocate memory
+Can break real-time guarantees
+ISR delay can cause missed interrupts or watchdog resets
+
+
+Q5. Why is ISR → Queue → Task considered a best design pattern?
+
+✅ Correct Interview Answer
+
+This pattern is preferred because it:
+Keeps ISRs minimal
+ISR only signals, no processing
+Decouples hardware from application logic
+GPIO doesn’t know about UART or I2C
+Preserves real-time determinism
+Time-critical work in ISR
+Heavy work in tasks
+Improves scalability
+Same event can trigger UART, I2C, BLE, SPI
+Easier to debug and extend
+Events are observable and traceable
+📌 This is an event-driven RTOS architecture
+
+
+Q6. Why are queues preferred over shared variables in FreeRTOS?
+
+✅ Correct Interview Answer
+Queues are preferred because they provide:
+Thread safety
+No race conditions
+Built-in synchronization
+Tasks can block waiting for data
+Safe ISR → task communication
+Shared variables are unsafe in ISRs
+Data ownership
+Message is copied, not shared
+Priority-aware scheduling
+Higher priority task can be woken immediately
+📌 Shared variables require mutexes + discipline, queues do not.
+
+
+Q7. How would you design a UART logging system that never blocks critical tasks?
+
+✅ Correct Interview Answer
+
+Design a dedicated UART logging task:
+All tasks send log messages to a UART queue
+UART task:
+Owns UART hardware
+Serializes access
+Protect UART with mutex (if needed)
+No task directly writes to UART
+Result
+No blocking
+No log corruption
+Real-time safe
+
+
+Q8. How would you design a UART logging system that never blocks critical tasks?
+
+
+✅ Correct Interview Answer
+Design a dedicated UART logging task:
+All tasks send log messages to a UART queue
+UART task:
+Owns UART hardware
+Serializes access
+Protect UART with mutex (if needed)
+No task directly writes to UART
+Result
+No blocking
+No log corruption
+Real-time safe
+📌 Exactly what you implemented 👍
+

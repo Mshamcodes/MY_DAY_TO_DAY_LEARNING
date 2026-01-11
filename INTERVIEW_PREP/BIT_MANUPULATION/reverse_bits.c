@@ -17,7 +17,7 @@ uint32_t reverseBits(uint32_t num)
 
 int main()
 {
-    uint32_t n = 5;
+    uint32_t n = 4;
     uint32_t reversed = reverseBits(n);
 
     printf("Input  : %u\n", n);
