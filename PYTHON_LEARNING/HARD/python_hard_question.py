@@ -79,7 +79,7 @@ print(deep_reverse({"a": 1, "b": 2}))  # Reversed dictionary
 # Input: x = 120
 # Output: 21
 
-def reverse_integer(self, x: int) -> int:
+def reverse_integer(x: int) -> int:
     sign = -1 if x < 0 else 1  # Determine the sign of the integer
     x *= sign  # Make x positive for reversal
     reversed_x = 0
@@ -95,3 +95,5 @@ def reverse_integer(self, x: int) -> int:
         return 0
     
     return reversed_x
+
+print(reverse_integer(123))  # Output: 321
