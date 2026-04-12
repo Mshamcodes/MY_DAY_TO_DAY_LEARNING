@@ -148,3 +148,12 @@ No log corruption
 Real-time safe
 📌 Exactly what you implemented 👍
 
+
+
+Q.9 Why static/global are initialized but local is not?
+
+✔️ Say:
+
+Global and static variables have static storage duration and are stored in the BSS or data segment, 
+which is initialized by the system at program startup. 
+Local variables are stored on the stack and are not initialized, so they contain garbage values.

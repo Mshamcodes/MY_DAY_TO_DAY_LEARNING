@@ -15,6 +15,9 @@ int main()
 
     int *p = &a;                                                                // pointer to a   ( pointer defination and initialization )
     void *p2 = &p;                                                              // void pointer to p ( pointer to pointer )
+    const int *p3 = 10;
+    int const *p4 = 12;
+    int * const p5 = 13; 
 
     printf("The value of a is %d\n", a);                                        // value of a 
     printf("The address of a is %p\n", &a);                                     // address of a
@@ -24,6 +27,10 @@ int main()
     printf("The value of a is using the pointer var p is %d\n", *(int*)p);      // value of 'a' using pointer var p
     printf("The address of a using the pointer var p2 is  %p\n", (void*)p2);    // address of p using void pointer
     printf("The value of a using the pointer var p2 is %d\n", **(int**)p2);     // value of a using pointer variable p2
+    printf("The value of a is using the pointer var p3 is %d\n", *(int*)p3);  
+    printf("The value of a is using the pointer var p4 is %d\n", *(int*)p4);  
+    printf("The value of a is using the pointer var p is %d\n", *(int*)p5);  
+
 
     return 0;
 }

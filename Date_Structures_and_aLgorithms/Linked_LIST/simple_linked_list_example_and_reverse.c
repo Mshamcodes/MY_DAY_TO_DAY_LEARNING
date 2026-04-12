@@ -22,7 +22,7 @@ void LinkedListTraversal(struct node* ptr)
 }
 
 // Function to perfrom reverse a linked list
-void LinkedListReversa(struct node *head)
+void LinkedListReversal(struct node *head)
 {
     struct node *newNode = head;
     struct node *prevnode = NULL;
@@ -34,7 +34,7 @@ void LinkedListReversa(struct node *head)
         newNode->next = prevnode;
 
         prevnode = newNode;
-        newNode = prevnode;
+        newNode = nextnode;
     }
 
 }
@@ -77,7 +77,7 @@ int main()
     // Print the linked list
     LinkedListTraversal(head);
     
-    LinkedListReversa(head);
+    LinkedListReversal(head);
 
     LinkedListTraversal(head);
 
