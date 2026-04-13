@@ -61,7 +61,7 @@ bool isPowerOfTwo(int num)
 int toggleBit(int num, int i)
 {
     int mask = (1 << i);
-    return num ^ mask;
+    return num ^ mask;  
 }
 
 int main()

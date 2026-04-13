@@ -12,7 +12,7 @@ unsigned int countSetBits(unsigned int n)
         count += n & 1;                 // Increment count if the last bit is 1
         n >>= 1;                        // Right shift n to check the next bit
     }
-    return  ;
+    return count;
 }
 
 int main() 

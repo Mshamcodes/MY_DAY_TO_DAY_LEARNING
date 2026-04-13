@@ -21,6 +21,9 @@
 // void call(void (*f)()) { f(); }
 // void call(void (*f)()) { (*f)(); }
 
+// OUTPUT 
+// BOTH
+
 
 // q3.
 // #include <stdio.h>
