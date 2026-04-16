@@ -177,6 +177,41 @@ struct node* deleteNodeatBetween(struct node * head, int index_pos)
     return head;
 }
 
+struct node* DeleteNthNode(struct node *head, int pos)
+{
+    if (head == NULL) return NULL;
+
+    // Case 1: delete first node
+    if (pos == 1)
+    {
+        struct node *temp = head;
+        head = head->next;
+        free(temp);
+        return head;
+    }
+
+    struct node *prev = NULL;
+    struct node *curr = head;
+
+    int count = 1;
+
+    while (curr != NULL && count < pos)
+    {
+        prev = curr;
+        curr = curr->next;
+        count++;
+    }
+
+    // If position invalid
+    if (curr == NULL)
+        return head;
+
+    prev->next = curr->next;
+    free(curr);
+
+    return head;
+}
+
 struct node* reverseLinkedList(struct node* head)
 {
     struct node* prev = NULL;
@@ -244,25 +279,30 @@ int main()
     
     head = elementInsertAtEnd(head, 5);
 
-    // printf("------------------------------\n");
-    // linkedListTraversal(head);
+    printf("------------------------------\n");
+    linkedListTraversal(head);
 
-    // head = elementInsertInBetween(head, 9, 3);
+    head = elementInsertInBetween(head, 9, 3);
 
-    // printf("------------------------------\n");
-    // linkedListTraversal(head);
+    printf("------------------------------\n");
+    linkedListTraversal(head);
 
-    // head = deleteNodeatFirst(head);
+    head = deleteNodeatFirst(head);
 
-    // printf("------------------------------\n");
-    // linkedListTraversal(head);
+    printf("------------------------------\n");
+    linkedListTraversal(head);
 
-    // head = deleteNodeatEnd(head);
+    head = deleteNodeatEnd(head);
 
-    // printf("------------------------------\n");
-    // linkedListTraversal(head);
+    printf("------------------------------\n");
+    linkedListTraversal(head);
+    
+    head = DeleteNthNode(head, 2);
 
-    // head = deleteNodeatBetween(head, 3);
+    printf("------------------------------\n");
+    linkedListTraversal(head);
+
+    head = deleteNodeatBetween(head, 3);
 
     printf("------------------------------\n");
     linkedListTraversal(head);
