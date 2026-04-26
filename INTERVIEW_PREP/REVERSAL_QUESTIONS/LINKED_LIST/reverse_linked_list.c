@@ -3,7 +3,7 @@
 // 1. Standard reversal of a linked list
 // 2. Reverse a linked list in groups of size k
 // 3. Reverse a linked list between positions m and n
-// 5. Reverse a linked list till a given target node
+// 4. Reverse a linked list till a given target node
 
 
 #include <stdio.h>
