@@ -22,6 +22,24 @@ void doublyLinkedListTraversal(struct node *ptr)
     printf("End of Doubly Linked List\n");
 }
 
+// Function to search an element in the doubly linked list
+int searchElement(struct node *head, int key)
+{
+    int position = 1;
+
+    while (head != NULL)
+    {
+        if (head->data == key)
+        {
+            return position;
+        }
+        head = head->next;
+        position++;
+    }
+
+    return -1;
+}
+
 // Function to insert a new node at the start of the doubly linked list
 void insertAtStart(struct node **head, int newData)
 {
@@ -121,6 +139,18 @@ int main()
     insertAtEnd(&head, 5);
     printf("After inserting at end:\n");
     doublyLinkedListTraversal(head); // Call the function to traverse the doubly linked list again
+
+    int key = 3;
+    int position = searchElement(head, key);
+
+    if (position != -1)
+    {
+        printf("Element %d found at position %d\n", key, position);
+    }
+    else
+    {
+        printf("Element %d not found in the linked list\n", key);
+    }
 
     // Free the allocated memory
     free(head); // Free the memory of the head node

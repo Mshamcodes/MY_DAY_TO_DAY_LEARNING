@@ -39,11 +39,9 @@ int detectLoopUsingFloydsMethod(struct node* head)
     struct node *slow = head, *fast = head;
 
     while (slow && fast && fast->next) 
-
     {
         slow = slow->next;                              // Move slow pointer by 1
         fast = fast->next->next;                        // Move fast pointer by 2
-
         if (slow == fast) 
         {
             return 1;                                   // Loop detected
@@ -95,6 +93,32 @@ void removeLoopUsingFloydsMethod(struct node* head)
         fast->next = NULL;                              // Remove the loop
         
     }
+}
+
+// Detect loop in linked list and remove it if found
+struct node* detectAndRemoveLoop(struct node* head)
+{
+    struct node *slow = head, *fast = head;
+
+    while (fast != NULL && fast->next != NULL) 
+    {
+        slow = slow->next;                              // Move slow pointer by 1
+        fast = fast->next->next;                        // Move fast pointer by 2
+
+        if (slow == fast) 
+        {
+            // Loop detected, now find the start of the loop
+            slow = head;
+            while (slow->next != fast->next) 
+            {
+                slow = slow->next;                      // Move slow pointer by 1
+                fast = fast->next;                      // Move fast pointer by 1
+            }
+            fast->next = NULL;                              // Remove the loop
+            return head;                                   // Return the head of the modified list
+        }
+    }
+    return head;                                           // No loop detected, return original head
 }
 
 // Driver code to test the functions

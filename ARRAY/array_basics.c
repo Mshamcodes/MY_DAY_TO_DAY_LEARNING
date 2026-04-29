@@ -2,6 +2,14 @@
 
 #include <stdio.h>
 
+void PrintArray(int arr[], int size)
+{
+    for(int i = 0; i < size; i++)
+    {
+        printf("The value of the array at index %d is: %d\n", i, arr[i]);
+    }
+}
+
 
 int find_smallest_element(int arr[], int size)
 {
@@ -125,16 +133,45 @@ char* reverseRString(char *str)
     return str;
 }
 
+// Rotate an array 
+void reverseArray(int arr[], int start, int end)
+{
+    int temp;
+    while(start < end)
+    {
+        temp = arr[start];
+        arr[start] = arr[end];
+        arr[end] = temp;
+        start++;
+        end--;
+    }
+}
+
+void RotateArray(int arr[], int size, int elements_to_rotate)
+{
+    if (elements_to_rotate <= 0 || elements_to_rotate >= size)
+    {
+        printf("Invalid number of elements to rotate.\n");
+        return;
+    }
+
+    // Step 1: Reverse the first 'elements_to_rotate' elements
+    reverseArray(arr, 0, size - 1);
+
+    // Step 2: Reverse the remaining 'size - elements_to_rotate' elements
+    reverseArray(arr, 0 , elements_to_rotate - 1);
+
+    // Step 3: Reverse the entire array
+    reverseArray(arr, 0, size - 1);
+}
+
 int main()
 {
     int my_arr[] = {10,20,30,40,50};
     int size_of_array = sizeof(my_arr)/sizeof(my_arr[0]); // Calculate the size of the array
 
-    for(int i = 0; i < size_of_array; i++)
-    {
-        printf("The value of the array at index %d is: %d\n", i, my_arr[i]);
-    }
-
+    PrintArray(my_arr, size_of_array); // Call the function to print the array
+    
     int smallest = find_smallest_element(my_arr, size_of_array);
     printf("The smallest element in the array is: %d\n", smallest);
 
@@ -149,36 +186,29 @@ int main()
     printf("Linear search using pointer: Element %d found at index %d\n", target, pointer_result);
 
     printf("Array before reversing:\n");
-    for(int i = 0; i < size_of_array; i++)
-    {
-        printf("The value of the array at index %d is: %d\n", i, my_arr[i]);
-    }
+    PrintArray(my_arr, size_of_array);
 
     reverse_array(my_arr, size_of_array);
     printf("Array after reversing:\n");
-    for(int i = 0; i < size_of_array; i++)  
-    {
-        printf("The value of the array at index %d is: %d\n", i, my_arr[i]);
-    }
+    PrintArray(my_arr, size_of_array);
 
     reverse_array_using_pointer(my_arr, size_of_array);
     printf("Array after reversing using pointer:\n");
-    for(int i = 0; i < size_of_array; i++)
-    {
-        printf("The value of the array at index %d is: %d\n", i, my_arr[i]);
-    }
+    PrintArray(my_arr, size_of_array);
 
     reverse_array_using_pointer_till_target(my_arr, size_of_array, target);
     printf("Array after reversing using pointer till target:\n");
-    for(int i = 0; i < size_of_array; i++)
-    {
-        printf("The value of the array at index %d is: %d\n", i, my_arr[i]);
-    }
+    PrintArray(my_arr, size_of_array);
 
     char str[] = "Hello, World!";
     printf("Original string: %s\n", str);
     reverseRString(str);
     printf("Reversed string: %s\n", str);
+
+    RotateArray(my_arr, size_of_array, 2);
+
+    printf("Array after rotating by 2 elements:\n");
+    PrintArray(my_arr, size_of_array);
 
     return 0;
 

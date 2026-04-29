@@ -28,13 +28,13 @@ struct node* removeDuplicates(struct node* head)
     {
         if (current->data == current->next->data)
         {
-            struct node* temp = current->next;
-            current->next = current->next->next; // Skip the duplicate node
-            free(temp); // Free the memory of the duplicate node
+            struct node* temp = current->next;   // Make the current node as temp your current node next data
+            current->next = current->next->next; // Skip the duplicate node 
+            free(temp);                          // Free the memory of the duplicate node 
         }
         else
         {
-            current = current->next; // Move to the next node
+            current = current->next;             // Move to the next node
         }
     }
 
