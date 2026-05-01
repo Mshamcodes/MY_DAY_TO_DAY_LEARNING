@@ -165,6 +165,60 @@ void RotateArray(int arr[], int size, int elements_to_rotate)
     reverseArray(arr, 0, size - 1);
 }
 
+// Check if array is sorted
+int isSorted(int arr[], int size)
+{
+    for(int i = 0; i < size - 1; i++)
+    {
+        if(arr[i] > arr[i + 1])   // Check if the current element is greater than the next element
+        {
+            return 0; // Return 0 if the array is not sorted
+        }
+    }
+    return 1; // Return 1 if the array is sorted
+}
+
+// Move all zeros to end
+void moveZerosToEnd(int arr[], int size)
+{
+    int count = 0; // Count of non-zero elements
+
+    for(int i = 0; i < size; i++)
+    {
+        if(arr[i] != 0) // If the current element is non-zero
+        {
+            arr[count++] = arr[i]; // Move the non-zero element to the front of the array
+        }
+    }
+    while(count < size) // Fill the remaining elements with zeros
+    {
+        arr[count++] = 0;
+    }
+}
+
+
+// Remove duplicates from sorted array
+int removeDuplicates(int arr[], int size)
+{
+    if(size == 0 || size == 1)
+    {
+        return size; // Return the size of the array if it is empty or has only one element
+    }
+
+    int j = 0; // Index of the next unique element
+
+    for(int i = 0; i < size - 1; i++)
+    {
+        if(arr[i] != arr[i + 1]) // Check if the current element is different from the next element
+        {
+            arr[j++] = arr[i]; // Move the unique element to the front of the array
+        }
+    }
+    arr[j++] = arr[size - 1]; // Move the last element to the front of the array
+
+    return j; // Return the new size of the array after removing duplicates
+}
+
 int main()
 {
     int my_arr[] = {10,20,30,40,50};
@@ -210,6 +264,20 @@ int main()
     printf("Array after rotating by 2 elements:\n");
     PrintArray(my_arr, size_of_array);
 
+    if(isSorted(my_arr, size_of_array))
+    {
+        printf("The array is sorted.\n");
+    }
+    else
+    {
+        printf("The array is not sorted.\n");
+    }
+
+    int my_zero_arr[] = {0,1,0,3,12};
+
+    moveZerosToEnd(my_zero_arr, 5);
+    printf("Array after moving zeros to the end:\n");
+    PrintArray(my_zero_arr, 5);
     return 0;
 
 }

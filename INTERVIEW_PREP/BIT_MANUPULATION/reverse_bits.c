@@ -22,10 +22,10 @@ uint32_t reverseUsedBits(uint32_t num)
     uint32_t reversedNum = 0;
 
     while (num > 0)
-    {
-        reversedNum <<= 1;
-        reversedNum |= (num & 1U);
-        num >>= 1;
+    { 
+        reversedNum <<= 1;                       // Shift reversedNum to the left to make space for the next bit
+        reversedNum |= (num & 1U);               // Add the last bit of num to reversedNum
+        num >>= 1;                               // Shift num to the right to process the next bit
     }
 
     return reversedNum;
