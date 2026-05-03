@@ -15,8 +15,6 @@ bool getBit_using_right_shift(int num , int i)
     return (num >> i) & 1;
 }
 
-
-
 // function used for setBit
 int setBitTo1(int num, int i)
 {
