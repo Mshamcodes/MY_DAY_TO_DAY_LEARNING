@@ -54,6 +54,7 @@ struct node *ReverseLinkedList(struct node *head)
     return prev;
 }
 
+
 // 2. Reverse a linked list in groups of size k
 struct node *ReverseLinkedList_till_K(struct node *head, int k)
 {
@@ -61,7 +62,20 @@ struct node *ReverseLinkedList_till_K(struct node *head, int k)
     struct node *prev = NULL;
     struct node *next = NULL;
 
+    struct node *temp = head;
     int count = 0;
+
+    // Traverse the first k nodes of the linked list and reverse them
+    while(temp != NULL  && count < k)
+    {
+        temp = temp->next;
+        count++;
+    }
+
+    if(count < k)
+    {
+        return head; // Return the head if there are less than k nodes
+    }
 
     while(curr != NULL && count < k)
     {

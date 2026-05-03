@@ -4,6 +4,16 @@
 #include <stdio.h>
 #include <string.h>
 
+// Helper function to print array
+void printArray(int arr[], int size)
+{
+    for(int i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
 // 1. BUBBLE SORT
 // Function to sort an array
 void SortArray(int arr[], int size)
@@ -44,114 +54,80 @@ void SortArrayDescending(int arr[], int size)
 }
 
 
-// 2. MERGE SORT
-// Function to merge two halves of the array
-void merge(int arr[], int left, int mid, int right)
+
+// 2. Merge sort array 
+// 1st case i have 2 different array 
+
+// int Array_A[] = {1,3,5,7,9}
+// int Array_B[] = {2,4,6,8,10}
+
+// example - 
+//       i              j
+//      {1,3,5,7,9}    {2,4,6,8,10}
+//            k 
+//         {1,2,3,4,5,6,7,8,9,10}  // result array                 }
+
+// merge array function
+void merge_ARRAY(int Array_A[], int Array_B[], int result_array[], int size_arrayA, int size_arrayB)
 {
-    int i, j, k;
-    int n1 = mid - left + 1; // Size of the left half
-    int n2 = right - mid;    // Size of the right half
-
-    // Create temporary arrays to hold the two halves
-    int L[n1], R[n2];
-
-    // Copy data to temporary arrays
-    for(i = 0; i < n1; i++)
-        L[i] = arr[left + i];
-    for(j = 0; j < n2; j++)
-        R[j] = arr[mid + 1 + j];
-
-    // Merge the temporary arrays back into arr[left..right]
-    i = 0; // Initial index of the first sub-array
-    j = 0; // Initial index of the second sub-array
-    k = left; // Initial index of the merged array
-
-    while(i < n1 && j < n2)
+    int i,j,k;
+    i = j = k = 0;
+    
+    // condition to traverse and print Array_A element to result_array
+    while(i < size_arrayA  && j < size_arrayB)
     {
-        if(L[i] <= R[j])   // Condition to sort in ascending order
+        if(Array_A[i] < Array_B[j])
         {
-            arr[k] = L[i];
+            result_array[k] = Array_A[i];
             i++;
+            k++;
         }
         else
         {
-            arr[k] = R[j];
+            result_array[k] = Array_B[j];
             j++;
+            k++;
         }
-        k++;
     }
-
-    // Copy the remaining elements of L[], if there are any
-    while(i < n1)
+    
+    while(i < size_arrayA)
     {
-        arr[k] = L[i];
+        result_array[k] = Array_A[i];
         i++;
         k++;
     }
-
-    // Copy the remaining elements of R[], if there are any
-    while(j < n2)
+    
+    while(j < size_arrayB)
     {
-        arr[k] = R[j];
+        result_array[k] = Array_B[j];
         j++;
         k++;
-    }
+    }   
 }
 
-// Function to implement merge sort
-void MergeSort(int arr[], int left, int right)  
-{
-    if(left < right)
-    {
-        int mid = left + (right - left) / 2; // Calculate the midpoint of the array
-
-        MergeSort(arr, left, mid); // Recursively sort the first half
-        MergeSort(arr, mid + 1, right); // Recursively sort the second half
-
-        merge(arr, left, mid, right); // Merge the sorted halves
-    }
-}
-
-
-// function to print the array
-void printArray(int arr[], int size)
-{
-    printf("Array elements: ");
-    for(int i = 0; i < size; i++)
-    {
-        printf("%d ", arr[i]);
-    }
-    printf("\n");
-}
 
 int main()
 {
-    int my_array[] = {5, 2, 9, 1, 5, 6};
-    int size = sizeof(my_array) / sizeof(my_array[0]);
-
-    printf("Array before sorting:\n");
-    printArray(my_array, size);
-
-    SortArray(my_array, size);
-
-    printf("Array after sorting in ascending order:\n");
-    printArray(my_array, size);
-
-    SortArrayDescending(my_array, size);
-    printf("Array after sorting in descending order:\n");
-    printArray(my_array, size);
-
-    int my_array2[] = {38, 27, 43, 3, 9, 82, 10};
-    int size2 = sizeof(my_array2) / sizeof(my_array2[0]);
-
-    printf("\nArray before merge sorting:\n");
-    printArray(my_array2, size2);
-
-    MergeSort(my_array2, 0, size2 - 1);
-    printf("Array after merge sorting:\n");
-
-    printArray(my_array2, size2);
+    // ===== MERGING TWO DIFFERENT SORTED ARRAYS =====
+    int Array_A[] = {1, 3, 5, 7, 9};
+    int Array_B[] = {2, 4, 6, 8, 10};
     
-
+    int size_A = sizeof(Array_A) / sizeof(Array_A[0]);
+    int size_B = sizeof(Array_B) / sizeof(Array_B[0]);
+    
+    int result_array[size_A + size_B];
+    
+    printf("Array A: ");
+    printArray(Array_A, size_A);
+    
+    printf("Array B: ");
+    printArray(Array_B, size_B);
+    
+    // Merge both arrays
+    merge_ARRAY(Array_A, Array_B, result_array, size_A, size_B);
+    
+    printf("\nMerged Array: ");
+    printArray(result_array, size_A + size_B);
+    
     return 0;
 }

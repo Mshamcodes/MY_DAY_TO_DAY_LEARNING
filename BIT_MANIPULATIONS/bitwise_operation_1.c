@@ -16,6 +16,7 @@ bool getBit_using_right_shift(int num , int i)
 }
 
 
+
 // function used for setBit
 int setBitTo1(int num, int i)
 {
@@ -43,6 +44,17 @@ bool isPowerOfTwo(int num)
 {
     return num > 0 && (num & (num - 1)) == 0;
 }
+
+bool isPowerOf4OUR(int num)
+{
+    return num > 0 && (num & (num - 1)) == 0 && (num & 0x55555555) != 0;
+}
+
+bool isPowerOfSIXTEEN(int num)
+{
+    return num > 0 && (num & (num - 1)) == 0 && (num & 0x11111111) != 0;
+}
+
 
 // int decide_right_shift(int x)
 // {
