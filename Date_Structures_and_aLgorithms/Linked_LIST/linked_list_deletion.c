@@ -72,7 +72,7 @@ struct node * deleteNodeatBetween(struct node * head, int index_pos)
             return head;
         }
         prev = curr;
-        curr = curr->next;
+        curr = curr->next;  
     }
     if(curr == NULL)
     {

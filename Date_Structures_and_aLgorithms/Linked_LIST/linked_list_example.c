@@ -78,7 +78,6 @@ struct node* elementInsertInBetween(struct node *head, int newData, int index){
     temp->next = newNode;                                   // Link the previous node to the new node
 
     return head; 
-
 }
 
 
@@ -178,6 +177,41 @@ struct node* deleteNodeatBetween(struct node * head, int index_pos)
     return head;
 }
 
+struct node* DeleteNthNode(struct node *head, int pos)
+{
+    if (head == NULL) return NULL;
+
+    // Case 1: delete first node
+    if (pos == 1)
+    {
+        struct node *temp = head;
+        head = head->next;
+        free(temp);
+        return head;
+    }
+
+    struct node *prev = NULL;
+    struct node *curr = head;
+
+    int count = 1;
+
+    while (curr != NULL && count < pos)
+    {
+        prev = curr;
+        curr = curr->next;
+        count++;
+    }
+
+    // If position invalid
+    if (curr == NULL)
+        return head;
+
+    prev->next = curr->next;
+    free(curr);
+
+    return head;
+}
+
 struct node* reverseLinkedList(struct node* head)
 {
     struct node* prev = NULL;
@@ -194,11 +228,10 @@ struct node* reverseLinkedList(struct node* head)
     return prev;
 }
 
-// Function to print the middle of the Linked List
-struct ListNode* middleNode(struct ListNode* head) 
+struct node* middleNode(struct node* head) 
 {
-    struct ListNode* slow = head;
-    struct ListNode* fast = NULL;
+    struct node* slow = head;
+    struct node* fast = head;
 
     while (fast != NULL && fast->next != NULL) {
         slow = slow->next;                           // Move slow pointer by one
@@ -236,35 +269,50 @@ int main()
     fourth->data = 4;
     fourth->next = NULL;
 
+    printf("------------------------------\n");
     linkedListTraversal(head);
 
     head = elementInsertAtFirst(head, 0);
 
+    printf("------------------------------\n");
     linkedListTraversal(head);
     
     head = elementInsertAtEnd(head, 5);
 
+    printf("------------------------------\n");
     linkedListTraversal(head);
 
     head = elementInsertInBetween(head, 9, 3);
 
+    printf("------------------------------\n");
     linkedListTraversal(head);
 
     head = deleteNodeatFirst(head);
 
+    printf("------------------------------\n");
     linkedListTraversal(head);
 
     head = deleteNodeatEnd(head);
 
+    printf("------------------------------\n");
+    linkedListTraversal(head);
+    
+    head = DeleteNthNode(head, 2);
+
+    printf("------------------------------\n");
     linkedListTraversal(head);
 
     head = deleteNodeatBetween(head, 3);
 
+    printf("------------------------------\n");
     linkedListTraversal(head);
 
     head = reverseLinkedList(head);
 
+    printf("------------------------------\n");
     linkedListTraversal(head);
+
+    printf("the middle of linked list %d\n",middleNode(head)->data);
 
     return 0;
 }

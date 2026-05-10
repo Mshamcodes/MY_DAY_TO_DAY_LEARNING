@@ -1,0 +1,15 @@
+| Operation                 | Formula                   | Meaning              |              |
+| ------------------------- | ------------------------- | -------------------- | ------------ |
+| **Get bit**               | `(num >> pos) & 1`        | Read bit (0 or 1)    |              |
+| **Check bit set**         | `num & (1 << pos)`        | Non-zero → set       |              |
+| **Check bit reset**       | `!(num & (1 << pos))`     | 1 → reset            |              |
+| **Set bit**               | `num                      | = (1 << pos)`        | Make bit = 1 |
+| **Clear bit**             | `num &= ~(1 << pos)`      | Make bit = 0         |              |
+| **Toggle bit**            | `num ^= (1 << pos)`       | Flip bit             |              |
+| **Even / Odd**            | `num & 1`                 | 1→odd, 0→even        |              |
+| **Power of 2**            | `num && !(num & (num-1))` | Only one bit set     |              |
+| **Remove lowest set bit** | `num & (num-1)`           | Clears rightmost 1   |              |
+| **Get lowest set bit**    | `num & (-num)`            | Isolates rightmost 1 |              |
+| **Count set bits**        | loop: `num &= (num-1)`    | Efficient count      |              |
+| **Swap (no temp)**        | `a^=b; b^=a; a^=b;`       | XOR swap             |              |
++

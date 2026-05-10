@@ -13,7 +13,7 @@ void main()
     {
         printf("Memory allocation failed\n");
         return;
-    }
+    }  
     *ptr = 10; // Assign value to allocated memory
     printf("Value: %d\n", *ptr); // Print value
     

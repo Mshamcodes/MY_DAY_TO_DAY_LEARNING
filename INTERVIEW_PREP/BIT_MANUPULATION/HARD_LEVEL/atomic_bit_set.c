@@ -7,23 +7,17 @@
 
 #include <stdio.h>
 
-// Correct approach:
-// Use a temporary variable to read-modify-write the register atomically.
-int setBit(unsigned int *reg, int i)
+/**
+ * @brief Sets a bit in a volatile register atomically.
+ * @param reg Pointer to the register
+ * @param i Bit position to set
+ * @return Updated register value
+ */
+int setBit(volatile unsigned int *reg, int i)
 {
-    unsigned int temp = *reg;       // Read the current value of the register
-    temp |= (1 << i);               // Set the i-th bit
-    *reg = temp;                    // Write back the modified value   
-    return 0;
+    *reg |= (1 << i);
+    return *reg;   
 }
-
-// // Incorrect approach:
-// // Logically correct to use for bit set operation. But as per our requirement we need to make it atomic.
-// int setBit(unsigned int num, int i)
-// {
-//     return num | (1 << i);  // Set the i-th bit atomically
-// }
-
 
 int main()
 {   

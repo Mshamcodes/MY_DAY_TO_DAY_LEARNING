@@ -1,0 +1,285 @@
+// Start learning ARRAYS in C
+
+#include <stdio.h>
+
+void PrintArray(int arr[], int size)
+{
+    for(int i = 0; i < size; i++)
+    {
+        printf("The value of the array at index %d is: %d\n", i, arr[i]);
+    }
+}
+
+
+int find_smallest_element(int arr[], int size)
+{
+    int smallest = arr[0]; // Initialize the smallest element to the first element of the array
+
+    for(int i = 0; i < size; i++)
+    {
+        if(arr[i] < smallest)
+        {
+            smallest = arr[i]; // Update the smallest element if a smaller element is found
+        }
+    }
+    return smallest;
+}
+
+int find_largest_element(int arr[], int size)
+{
+    int largest = arr[0]; // Initialize the largest element to the first element of the array
+
+    for(int i = 0; i < size; i++)
+    {
+        if(arr[i] > largest)
+        {
+            largest = arr[i]; // Update the largest element if a larger element is found
+        }
+    }
+    return largest;
+}
+
+int linear_search(int arr[], int size, int postion)
+{
+    for(int i = 0; i <size; i++)
+    {
+        if(arr[i] == postion)
+        {
+            return i; // Return the index of the found element
+        }
+    }
+    return -1; // Return -1 if the element is not found in the array
+}
+
+// linear search using pointer 
+int linear_search_using_pointer(int *arr, int size, int target)
+{
+    for(int i = 0; i < size; i++)
+    {
+        if(*(arr + i) == target)   // Check if the current element is equal to the target 
+        {
+            return i; // Return the index of the found element
+        }
+    }
+    return -1; // Return -1 if the element is not found in the array
+}
+
+
+int reverse_array(int arr[], int size)
+{
+    int temp;
+    for(int i = 0; i < size/2; i++)
+    {
+        temp = arr[i]; // Store the current element in a temporary variable
+        arr[i] = arr[size - 1 - i]; // Swap the current element with the corresponding element from the end of the array
+        arr[size - 1 - i] = temp; // Assign the value of the temporary variable to the corresponding element from the end of the array
+    }
+    return 0; 
+}
+
+int reverse_array_using_pointer(int *arr, int size)
+{
+    int temp;   
+    for(int i = 0; i < size/2; i++)
+    {
+        temp = *(arr + i); // Store the current element in a temporary variable
+        *(arr + i) = *(arr + size - 1 - i); // Swap the current element with the corresponding element from the end of the array
+        *(arr + size - 1 - i) = temp; // Assign the value of the temporary variable to the corresponding element from the end of the array
+    }
+    return 0; 
+}
+
+int reverse_array_using_pointer_till_target(int *arr, int size, int target)
+{
+    int temp;
+    for(int i = 0; i < size/2; i++)
+    {
+        if(*(arr + i) == target) // Check if the current element is equal to the target
+        {
+            break; // Break the loop if the target element is found
+        }
+        temp = *(arr + i); // Store the current element in a temporary variable
+        *(arr + i) = *(arr + size - 1 - i); // Swap the current element with the corresponding element from the end of the array
+        *(arr + size - 1 - i) = temp; // Assign the value of the temporary variable to the corresponding element from the end of the array
+    }
+    return 0; 
+}
+
+// Reverse the string
+char* reverseRString(char *str)
+{
+    char *start_ptr = str;
+    char *end_ptr = str;
+
+    // move end to last character
+    while (*end_ptr != '\0')
+    {
+        end_ptr++;
+    }
+    end_ptr--; // point to last character
+
+    char temp;
+
+    while (start_ptr < end_ptr)
+    {
+        temp = *start_ptr;
+        *start_ptr = *end_ptr;
+        *end_ptr = temp;
+
+        start_ptr++;
+        end_ptr--;
+    }
+
+    return str;
+}
+
+// Rotate an array 
+void reverseArray(int arr[], int start, int end)
+{
+    int temp;
+    while(start < end)
+    {
+        temp = arr[start];
+        arr[start] = arr[end];
+        arr[end] = temp;
+        start++;
+        end--;
+    }
+}
+
+void RotateArray(int arr[], int size, int elements_to_rotate)
+{
+    if (elements_to_rotate <= 0 || elements_to_rotate >= size)
+    {
+        printf("Invalid number of elements to rotate.\n");
+        return;
+    }
+
+    // Step 1: Reverse the first 'elements_to_rotate' elements
+    reverseArray(arr, 0, size - 1);
+
+    // Step 2: Reverse the remaining 'size - elements_to_rotate' elements
+    reverseArray(arr, 0 , elements_to_rotate - 1);
+
+    // Step 3: Reverse the entire array
+    reverseArray(arr, 0, size - 1);
+}
+
+// Check if array is sorted
+int isSorted(int arr[], int size)
+{
+    for(int i = 0; i < size - 1; i++)
+    {
+        if(arr[i] > arr[i + 1])   // Check if the current element is greater than the next element
+        {
+            return 0; // Return 0 if the array is not sorted
+        }
+    }
+    return 1; // Return 1 if the array is sorted
+}
+
+// Move all zeros to end
+void moveZerosToEnd(int arr[], int size)
+{
+    int count = 0; // Count of non-zero elements
+
+    for(int i = 0; i < size; i++)
+    {
+        if(arr[i] != 0) // If the current element is non-zero
+        {
+            arr[count++] = arr[i]; // Move the non-zero element to the front of the array
+        }
+    }
+    while(count < size) // Fill the remaining elements with zeros
+    {
+        arr[count++] = 0;
+    }
+}
+
+
+// Remove duplicates from sorted array
+int removeDuplicates(int arr[], int size)
+{
+    if(size == 0 || size == 1)
+    {
+        return size; // Return the size of the array if it is empty or has only one element
+    }
+
+    int j = 0; // Index of the next unique element
+
+    for(int i = 0; i < size - 1; i++)
+    {
+        if(arr[i] != arr[i + 1]) // Check if the current element is different from the next element
+        {
+            arr[j++] = arr[i]; // Move the unique element to the front of the array
+        }
+    }
+    arr[j++] = arr[size - 1]; // Move the last element to the front of the array
+
+    return j; // Return the new size of the array after removing duplicates
+}
+
+int main()
+{
+    int my_arr[] = {10,20,30,40,50};
+    int size_of_array = sizeof(my_arr)/sizeof(my_arr[0]); // Calculate the size of the array
+
+    PrintArray(my_arr, size_of_array); // Call the function to print the array
+    
+    int smallest = find_smallest_element(my_arr, size_of_array);
+    printf("The smallest element in the array is: %d\n", smallest);
+
+    int largest = find_largest_element(my_arr, size_of_array);
+    printf("The largest element in the array is: %d\n", largest);
+
+    int target = 30;
+    int result = linear_search(my_arr, size_of_array, target);
+    printf("Linear search: Element %d found at index %d\n", target, result);
+
+    int pointer_result = linear_search_using_pointer(my_arr, size_of_array, target);
+    printf("Linear search using pointer: Element %d found at index %d\n", target, pointer_result);
+
+    printf("Array before reversing:\n");
+    PrintArray(my_arr, size_of_array);
+
+    reverse_array(my_arr, size_of_array);
+    printf("Array after reversing:\n");
+    PrintArray(my_arr, size_of_array);
+
+    reverse_array_using_pointer(my_arr, size_of_array);
+    printf("Array after reversing using pointer:\n");
+    PrintArray(my_arr, size_of_array);
+
+    reverse_array_using_pointer_till_target(my_arr, size_of_array, target);
+    printf("Array after reversing using pointer till target:\n");
+    PrintArray(my_arr, size_of_array);
+
+    char str[] = "Hello, World!";
+    printf("Original string: %s\n", str);
+    reverseRString(str);
+    printf("Reversed string: %s\n", str);
+
+    RotateArray(my_arr, size_of_array, 2);
+
+    printf("Array after rotating by 2 elements:\n");
+    PrintArray(my_arr, size_of_array);
+
+    if(isSorted(my_arr, size_of_array))
+    {
+        printf("The array is sorted.\n");
+    }
+    else
+    {
+        printf("The array is not sorted.\n");
+    }
+
+    int my_zero_arr[] = {0,1,0,3,12};
+
+    moveZerosToEnd(my_zero_arr, 5);
+    printf("Array after moving zeros to the end:\n");
+    PrintArray(my_zero_arr, 5);
+    return 0;
+
+}
+
+
