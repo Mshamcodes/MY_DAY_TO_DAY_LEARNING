@@ -51,7 +51,7 @@ def deep_reverse(data):
     elif isinstance(data, tuple):
         return tuple(deep_reverse(item) for item in data)[::-1]  # Reverse the tuple and its elements
     elif isinstance(data, dict):
-        return {deep_reverse(key): deep_reverse(value) for key, value in data.items()}  # Reverse keys and values in the dictionary
+        return {deep_reverse(key): deep_reverse(value) for key, value in reversed(data.items())}  # Reverse keys and values in the dictionary
     else:
         return data  # Return the data as is if it's not a string, list, tuple, or dictionary
     
