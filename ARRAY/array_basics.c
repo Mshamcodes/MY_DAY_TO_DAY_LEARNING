@@ -39,6 +39,74 @@ int find_largest_element(int arr[], int size)
     return largest;
 }
 
+int findSecondLargest(int arr[], int size, int *second_largest)
+{
+    if(size < 2)
+    {
+        return 0;
+    }
+
+    int largest = arr[0];
+
+    for(int i = 1; i < size; i++)
+    {
+        if(arr[i] > largest)
+        {
+            largest = arr[i];
+        }
+    }
+
+    int found_second_largest = 0;
+
+    for(int i = 0; i < size; i++)
+    {
+        if(arr[i] != largest)
+        {
+            if(found_second_largest == 0 || arr[i] > *second_largest)
+            {
+                *second_largest = arr[i];
+                found_second_largest = 1;
+            }
+        }
+    }
+
+    return found_second_largest;
+}
+
+int findSecondSmallest(int arr[], int size, int *second_smallest)
+{
+    if(size < 2)
+    {
+        return 0;
+    }
+
+    int smallest = arr[0];
+
+    for(int i = 1; i < size; i++)
+    {
+        if(arr[i] < smallest)
+        {
+            smallest = arr[i];
+        }
+    }
+
+    int found_second_smallest = 0;
+
+    for(int i = 0; i < size; i++)
+    {
+        if(arr[i] != smallest)
+        {
+            if(found_second_smallest == 0 || arr[i] < *second_smallest)
+            {
+                *second_smallest = arr[i];
+                found_second_smallest = 1;
+            }
+        }
+    }
+
+    return found_second_smallest;
+}
+
 int linear_search(int arr[], int size, int postion)
 {
     for(int i = 0; i <size; i++)
@@ -278,6 +346,27 @@ int main()
     moveZerosToEnd(my_zero_arr, 5);
     printf("Array after moving zeros to the end:\n");
     PrintArray(my_zero_arr, 5);
+
+    int second_largest;
+    if(findSecondLargest(my_arr, size_of_array, &second_largest))
+    {
+        printf("The second largest element in the array is: %d\n", second_largest);
+    }
+    else
+    {
+        printf("Second largest element does not exist.\n");
+    }
+
+    int second_smallest;
+    if(findSecondSmallest(my_arr, size_of_array, &second_smallest))
+    {
+        printf("The second smallest element in the array is: %d\n", second_smallest);
+    }
+    else
+    {
+        printf("Second smallest element does not exist.\n");
+    }
+
     return 0;
 
 }
