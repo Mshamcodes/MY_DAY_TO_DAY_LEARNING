@@ -1,141 +1,104 @@
-// C program for insertion and deletion 
-// in Circular Queue
-#include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
-struct Node {
-    int data;
-    struct Node* next;
+
+
+struct MyCircularQueue {
+    int *arr;
+    int front;
+    int rear;
+    int size;
+    int capacity;
 };
 
-struct Queue {
-    struct Node *front, *rear;
-};
-
-struct Node* createNode(int newdata);
-struct Queue* createQueue(void);
-
-// Function to insert element in a Circular queue
-void enQueue(struct Queue* q, int value) 
+struct MyCircularQueue* myCircularQueueCreate(int num) 
 {
-    struct Node* newNode = createNode(value);
+    struct MyCircularQueue* NewQueue;
+    NewQueue = malloc(sizeof(struct MyCircularQueue));
 
-    if (q->front == NULL)
-    {
-        q->front = newNode;
-    }
-    else
-    {
-        q->rear->next = newNode;
-    }
-    q->rear = newNode;
-    q->rear->next = q->front;
+    NewQueue->arr = malloc(sizeof(int) * num);
+    NewQueue->front = 0;
+    NewQueue->rear = -1;
+    NewQueue->size = 0;
+    NewQueue->capacity = num;
+    return NewQueue;
 }
 
-// Function to delete element from Circular Queue
-int deQueue(struct Queue* q) {
+bool myCircularQueueEnQueue(struct MyCircularQueue* NewQueue, int value) 
+{
+    if (NewQueue->size == NewQueue->capacity) 
+    {
+        return false;
+    }
+    NewQueue->rear = (NewQueue->rear + 1) % NewQueue->capacity;
+    NewQueue->arr[NewQueue->rear] = value;
+    NewQueue->size++;
 
-    // if queue is empty
-    if (q->front == NULL) 
+    return true;
+}
+
+bool myCircularQueueDeQueue(struct MyCircularQueue* NewQueue) 
+{
+    if (NewQueue->size == 0) 
+    {
+        return false;
+    }
+
+    NewQueue->front = (NewQueue->front + 1) % NewQueue->capacity;
+    NewQueue->size--;
+
+    return true;
+}
+
+int myCircularQueueFront(struct MyCircularQueue* NewQueue) 
+{
+    if (NewQueue->size == 0) 
     {
         return -1;
     }
 
-    int value;
+    return NewQueue->arr[NewQueue->front];
+}
 
-    // If this is the last node to be deleted
-    if (q->front == q->rear) 
+int myCircularQueueRear(struct MyCircularQueue* NewQueue) 
+{
+    if (NewQueue->size == 0) 
     {
-        value = q->front->data;
-        free(q->front);
-        q->front = q->rear = NULL;
-    } 
-    else 
-    {
-        struct Node* temp = q->front;
-        value = temp->data;
-        q->front = q->front->next;
-        q->rear->next = q->front;
-        free(temp);
+        return -1;
     }
 
-    return value;
+    return NewQueue->arr[NewQueue->rear];
 }
 
-void printQueue(struct Queue* q) 
+bool myCircularQueueIsEmpty(struct MyCircularQueue* NewQueue) 
 {
-    if (q->front == NULL) 
-    {
-        return;
-    }
-
-    struct Node* curr = q->front;
-    do 
-    {
-        printf("%d ", curr->data);
-        curr = curr->next;
-    } while (curr != q->front);
-    printf("\n");
+    return NewQueue->size == 0;
 }
 
-// Function to return the front value
-int front(struct Queue* q) 
+bool myCircularQueueIsFull(struct MyCircularQueue* NewQueue) 
 {
-	struct Node* front = q->front;
-
-	if (front == NULL) 
-    {
-		return -1;
-	}
-	
-	return front->data;
+    return NewQueue->size == NewQueue->capacity;
 }
 
-// Function to return the rear value
-int rear(struct Queue* q) 
+void myCircularQueueFree(struct MyCircularQueue* NewQueue) 
 {
-	struct Node* rear = q->rear;
-
-	if (rear == NULL) 
-    {
-		return -1;
-	}
-
-	return rear->data;
+    free(NewQueue->arr);
+    free(NewQueue);
 }
 
-struct Queue* createQueue() 
-{
-    struct Queue* q = (struct Queue*)malloc(sizeof(struct Queue));
-    q->front = q->rear = NULL;
-    return q;
-}
-
-struct Node* createNode(int newdata) 
-{
-    struct Node* newnode = (struct Node*)malloc(sizeof(struct Node));
-    newnode->data = newdata;
-    newnode->next = NULL;
-    return newnode;
-}
 
 int main() {
-    struct Queue* q = createQueue();
+    struct MyCircularQueue* circularQueue = myCircularQueueCreate(3); // set the size to be 3
+    myCircularQueueEnQueue(circularQueue, 1);  // return true
+    myCircularQueueEnQueue(circularQueue, 2);  // return true
+    myCircularQueueEnQueue(circularQueue, 3);  // return true
+    myCircularQueueEnQueue(circularQueue, 4);  // return false, the queue is full
+    myCircularQueueRear(circularQueue);  // return 3
+    myCircularQueueIsFull(circularQueue);  // return true
+    myCircularQueueDeQueue(circularQueue);  // return true
+    myCircularQueueEnQueue(circularQueue, 4);  // return true
+    myCircularQueueRear(circularQueue);  // return 4
 
-    enQueue(q, 14);
-    enQueue(q, 22);
-    enQueue(q, 6);
-    enQueue(q, 20);
-    
-    printf("Front value: %d\n", front(q)); 
-    printf("Rear value: %d\n", rear(q));
-
-    printQueue(q);
-
-    printf("Deleted value = %d\n", deQueue(q));
-    printf("Deleted value = %d\n", deQueue(q));
-
-    printQueue(q);
-
+    myCircularQueueFree(circularQueue);
     return 0;
 }
