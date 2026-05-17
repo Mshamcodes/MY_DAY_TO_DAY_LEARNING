@@ -101,16 +101,10 @@ struct node* deleteNodeatFirst(struct node * head)
 struct node* deleteNodeatEnd(struct node * head)
 {
     // If the linked list is empty
-    if(head == NULL)
+    if(head == NULL || head->next == NULL)
     {
         printf("The linked list is empty.\n");
-        return NULL;
-    }
-
-    // If the linked list has only one node
-    if(head->next == NULL)
-    {
-        free(head);
+        free(head);                                       // Free the memory of the single node if it exists
         return NULL;
     }
 
