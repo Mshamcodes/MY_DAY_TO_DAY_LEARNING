@@ -60,6 +60,42 @@ int toggleBit(int num, int i)
     return num ^ mask;  
 }
 
+int rightMostSetBit(int num)
+{
+    return num & (-num); // Get the rightmost set bit using two's complement
+}
+
+// find unique number in an array where every element is repeated twice except one
+int findUniqueNumber(int arr[], int size)
+{
+    int unique = 0;
+    for (int i = 0; i < size; i++)
+    {
+        unique ^= arr[i]; // XOR will cancel out the repeated numbers and leave the unique number
+    }
+    return unique;
+}
+
+int findMissing(int *arr, int size)
+{
+    int xor1 = 0;
+    int xor2 = 0;
+
+    // XOR array
+    for(int i = 0; i < size; i++)
+    {
+        xor1 ^= arr[i];
+    }
+
+    // XOR 1 to N
+    for(int i = 1; i <= size + 1;i++)
+    {
+        xor2 ^= i;
+    }
+
+    return xor1 ^ xor2;
+}
+
 int main()
 {
     int num = 16;
@@ -84,9 +120,18 @@ int main()
     printf("TOGGLE_BIT: The %dth bit of %d is %d\n", i, num, toggleBit(num, i));
 
     printf("Is POWER OF TWO: %d\n",isPowerOfTwo(num));
-    // int val = decide_right_shift(-1);
-    // printf("val = %d\n",val);
-    
+
+    printf("Is POWER OF FOUR: %d\n",isPowerOf4OUR(num));
+
+    printf("Is POWER OF SIXTEEN: %d\n",isPowerOfSIXTEEN(num));
+
+    printf("RIGHT MOST SET BIT: %d\n", rightMostSetBit(num));
+
+    int arr[] = {2, 3, 5, 4, 5, 3, 4};
+    int arr2[] = {1, 2, 3, 4, 5, 6, 8}; // Missing number is 7
+    int size = sizeof(arr) / sizeof(arr[0]);
+    printf("The unique number in the array is: %d\n", findUniqueNumber(arr, size));
+    printf("The missing number in the array is: %d\n", findMissing(arr2, size));
     return 0;
 }
 
