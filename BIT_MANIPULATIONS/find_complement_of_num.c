@@ -11,7 +11,6 @@ int findComplement(int num) {
         mask = (mask << 1) | 1;
         temp = temp >> 1; 
     }
-
     return num ^ mask;
 }
 

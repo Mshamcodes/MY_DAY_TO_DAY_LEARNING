@@ -3,27 +3,25 @@
 #include <stdio.h> 
 
 // Function to remove duplicates from a sorted array
-int removeDuplicates(int arr[], int n)
+int removeDuplicates(int arr[], int size)
 {
-    if (n == 0 || n == 1)
+    if(size == 0 || size == 1)
     {
-        return n; // No duplicates if array size is 0 or 1
+        return size;
     }
-
-    int j = 0; // Index of the next unique element
-
-    // Traverse the array
-    for (int i = 0; i < n - 1; i++)
+    
+    int uniqueIndex = 0;
+    
+    for(int i = 1; i < size; i++)
     {
-        // If current element is not equal to the next element
-        if (arr[i] != arr[i + 1])
+        if(arr[i] != arr[uniqueIndex])
         {
-            arr[j++] = arr[i]; // Store unique element at index j
+            uniqueIndex++;
+            arr[uniqueIndex] = arr[i];
         }
     }
-    arr[j++] = arr[n - 1]; // Store the last element
-
-    return j; // Return the new size of the array
+    
+    return uniqueIndex + 1;
 }
 
 int main()

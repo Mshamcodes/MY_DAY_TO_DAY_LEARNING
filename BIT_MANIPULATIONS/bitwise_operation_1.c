@@ -54,20 +54,6 @@ bool isPowerOfSIXTEEN(int num)
 }
 
 
-// int decide_right_shift(int x)
-// {
-//     if (x >> 1 == x)
-//     {
-//         printf("yes\n");
-//     }
-//     else
-//     {
-//         printf("No");
-//     }
-
-//     return x;
-// }
-
 int toggleBit(int num, int i)
 {
     int mask = (1 << i);

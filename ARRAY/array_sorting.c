@@ -74,7 +74,7 @@ void merge_ARRAY(int Array_A[], int Array_B[], int result_array[], int size_arra
     i = j = k = 0;
     
     // condition to traverse and print Array_A element to result_array
-    while(i < size_arrayA  && j < size_arrayB)
+    while(i < size_arrayA  &&  j < size_arrayB)
     {
         if(Array_A[i] < Array_B[j])
         {

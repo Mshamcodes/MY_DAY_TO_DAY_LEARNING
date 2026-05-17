@@ -22,6 +22,28 @@ void circularLinkedList(struct node *head)
     } while (ptr != head);                                      // Continue until we reach the head again
 }
 
+// reverse circular linked list
+struct node *reverseCircularLinkedList(struct node *head)
+{
+    if (head == NULL || head->next == head) {
+        return head; // Return the head if the list is empty or has only one node
+    }
+
+    struct node *prev = NULL;
+    struct node *current = head;
+    struct node *next = NULL;
+
+    do {
+        next = current->next; // Store the next node
+        current->next = prev; // Reverse the current node's pointer
+        prev = current;       // Move prev to the current node
+        current = next;       // Move to the next node
+    } while (current != head); // Continue until we reach the head again
+
+    head->next = prev; // Update the last node's next pointer to point to the new head
+    return prev;       // Return the new head of the reversed list
+}
+
 // Insert a new node at the start of the circular linked list
 struct node *insertCircularNodeAtStart(struct node *head, int data)
 {
@@ -73,7 +95,7 @@ struct node *insertCircularNodeAtEnd(struct node *head, int data)
     return head;  // Return the head of the list which is now the last node
 }
 
-// Function to insert a new node at between two nodes
+
 
 
 int main()

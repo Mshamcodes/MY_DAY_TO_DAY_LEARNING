@@ -252,6 +252,62 @@ char* reverseRString(char *str)
     return str;
 }
 
+
+// reverse the string till it reached the target position
+char *reverseString_pos(char *str, int pos)
+{
+    char *start = str;
+    char *end = str;
+    
+    int i = 0;
+    while(*end != '\0' && i < pos)
+    {
+        end++;
+        i++;
+    }
+    end--;
+
+    while(start < end)
+    {
+        int temp = *start;
+        *start = *end;
+        *end = temp;
+        start++;
+        end--;
+    }
+    
+    return str;
+}
+
+
+// reverse the string till it reached the target character
+char *reverseStringTillTarget_char(char *str, char target)
+{
+    char *start = str;
+    char *end = str;
+    
+    while(*end != '\0' && *end != target)
+    {
+        end++;
+    }
+    
+    if(*end == '\0')
+    {
+        return str; // Target character not found, return original string
+    }
+    
+    while(start < end)
+    {
+        int temp = *start;
+        *start = *end;
+        *end = temp;
+        start++;
+        end--;
+    }
+    
+    return str;
+}
+
 // reverse the string for vowels only
 int isVowel(char c)
 {
@@ -301,6 +357,35 @@ void reverseVowels(char str[])
             start++;
             end--;
         }
+    }
+}
+
+void reverseArray(int arr[], int start, int end)
+{
+    int temp;
+    while(start < end)
+    {
+        temp = arr[start];
+        arr[start] = arr[end];
+        arr[end] = temp;
+        start++;
+        end--;
+    }
+}
+
+void reverseArrayinKgroup(int arr[], int size, int k)
+{
+    for(int i = 0; i < size; i += k)
+    {
+        int start = i;
+        int end = i + k - 1;
+        
+        // handle last partial gap
+        if(end >= size)
+        {
+            end = size - 1;
+        }
+        reverseArray(arr, start, end);
     }
 }
 
@@ -363,6 +448,17 @@ int main()
 
     reverseVowels(string);
     printf("String after reversing vowels: %s\n", string);
+
+    reverseArrayinKgroup(my_array, size, 2);
+    printf("\nArray after reversing in groups of 2:\n");
+    printArray(my_array, size);
+
+    reverseString_pos(string, 5);
+    printf("\nString after reversing till target character '5': %s\n", string);
+
+    reverseStringTillTarget(string, 'o');
+    printf("\nString after reversing till target character 'o': %s\n", string);
+    
     return 0;
 }
 

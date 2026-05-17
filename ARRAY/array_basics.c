@@ -107,6 +107,33 @@ int findSecondSmallest(int arr[], int size, int *second_smallest)
     return found_second_smallest;
 }
 
+// second largest in a string
+int secondLargestInString(char* str)
+{
+    int largest = -1;
+    int second_largest = -1;
+
+    for(int i = 0; str[i] != '\0'; i++)
+    {
+        if(str[i] >= '0' && str[i] <= '9')
+        {
+            int digit = str[i] - '0';
+
+            if(digit > largest)
+            {
+                second_largest = largest;
+                largest = digit;
+            }
+            else if(digit < largest && digit > second_largest)
+            {
+                second_largest = digit;
+            }
+        }
+    }
+
+    return second_largest;
+}
+
 int linear_search(int arr[], int size, int postion)
 {
     for(int i = 0; i <size; i++)
@@ -265,6 +292,7 @@ void moveZerosToEnd(int arr[], int size)
 }
 
 
+// Case 1: Remove values which is duplicate and smaller than the maximum value to the right of it
 // Remove duplicates from sorted array
 int removeDuplicates(int arr[], int size)
 {
@@ -273,18 +301,48 @@ int removeDuplicates(int arr[], int size)
         return size; // Return the size of the array if it is empty or has only one element
     }
 
-    int j = 0; // Index of the next unique element
+    int uniqueIndex = 0; // Index of the next unique element
 
     for(int i = 0; i < size - 1; i++)
     {
-        if(arr[i] != arr[i + 1]) // Check if the current element is different from the next element
+        if(arr[i] != arr[uniqueIndex]) // Check if the current element is different from the next element
         {
-            arr[j++] = arr[i]; // Move the unique element to the front of the array
+            uniqueIndex++; // Increment the unique index
+            arr[uniqueIndex] = arr[i];   // Move the unique element to the front of the array
         }
     }
-    arr[j++] = arr[size - 1]; // Move the last element to the front of the array
+         // Move the last element to the front of the array
 
-    return j; // Return the new size of the array after removing duplicates
+    return uniqueIndex + 1; // Return the new size of the array after removing duplicates
+}
+
+// Case 2: Remove values which is duplicate and smaller than the maximum value to the right of it
+// Remove duplicates from sorted array using pointer
+
+// Given an integer array nums sorted in non-decreasing order, remove the duplicates in-place such that each unique element appears only once. The relative order of the elements should be kept the same.
+// Consider the number of unique elements in nums to be k​​​​​​​​​​​​​​. After removing duplicates, return the number of unique elements k.
+// The first k elements of nums should contain the unique numbers in sorted order. The remaining elements beyond index k - 1 can be ignored.
+
+int removeDuplicates(int* nums, int numsSize) {
+    
+    if(numsSize == 0 || numsSize == 1)
+    {
+        return numsSize;
+    }
+
+    int j = 0;
+
+    for(int i = 0; i < numsSize - 1; i++)
+    {
+        if(nums[i] != nums[i + 1])
+        {
+            nums[j++] = nums[i];
+        }
+    }
+    nums[j++] = nums[numsSize - 1];
+
+    return j; 
+    
 }
 
 int main()
@@ -327,6 +385,11 @@ int main()
     reverseRString(str);
     printf("Reversed string: %s\n", str);
 
+    char alpha_num_str1[] = "dfa12321afd";
+    char alpha_num_str2[] = "abc1111";
+    printf("Second largest digit in %s is: %d\n", alpha_num_str1, secondLargestInString(alpha_num_str1));
+    printf("Second largest digit in %s is: %d\n", alpha_num_str2, secondLargestInString(alpha_num_str2));
+
     RotateArray(my_arr, size_of_array, 2);
 
     printf("Array after rotating by 2 elements:\n");
@@ -366,6 +429,13 @@ int main()
     {
         printf("Second smallest element does not exist.\n");
     }
+
+
+    int duplicate_arr[] = {1,2,2,3,4,4,5};
+    int size_of_duplicate_arr = sizeof(duplicate_arr) / sizeof(duplicate_arr[0]);
+    int new_size = removeDuplicates(duplicate_arr, size_of_duplicate_arr);
+    printf("Array after removing duplicates:\n");
+    PrintArray(duplicate_arr, new_size);
 
     return 0;
 
