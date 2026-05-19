@@ -62,7 +62,7 @@ int toggleBit(int num, int i)
 
 int rightMostSetBit(int num)
 {
-    return num & (-num); // Get the rightmost set bit using two's complement
+    return num & (~num); // Get the rightmost set bit using two's complement
 }
 
 // find unique number in an array where every element is repeated twice except one
@@ -88,7 +88,7 @@ int findMissing(int *arr, int size)
     }
 
     // XOR 1 to N
-    for(int i = 1; i <= size + 1;i++)
+    for(int i = 1; i <= size + 1; i++)
     {
         xor2 ^= i;
     }

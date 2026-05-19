@@ -33,6 +33,7 @@ struct node *LinkedListTraversal(struct node *ptr)
         printf("%d",ptr->data);
         ptr = ptr->next;
     }
+    printf("\n");
     return ptr;
 }
 
@@ -58,6 +59,11 @@ struct node *ReverseLinkedList(struct node *head)
 // 2. Reverse a linked list in groups of size k
 struct node *ReverseLinkedList_till_K(struct node *head, int k)
 {
+    if(head == NULL || k <= 1)
+    {
+        return head;
+    }
+
     struct node *curr = head;
     struct node *prev = NULL;
     struct node *next = NULL;
@@ -77,6 +83,7 @@ struct node *ReverseLinkedList_till_K(struct node *head, int k)
         return head; // Return the head if there are less than k nodes
     }
 
+    count = 0;
     while(curr != NULL && count < k)
     {
         next = curr->next;
@@ -95,9 +102,9 @@ struct node *ReverseLinkedList_till_K(struct node *head, int k)
 // 3. Reverse a linked list between positions m and n
 struct node *ReverseLinkedList_between_m_and_n(struct node *head, int m , int n)
 {
-    if(head == NULL)
+    if(head == NULL || m >= n)
     {
-        return NULL;
+        return head;
     }
 
     struct node *curr = head;
@@ -114,6 +121,8 @@ struct node *ReverseLinkedList_between_m_and_n(struct node *head, int m , int n)
 
     struct node *connection = prev;
     struct node *tail = curr;
+    prev = NULL;
+
     while(curr != NULL && count <= n)
     {
         next = curr->next;
@@ -153,17 +162,22 @@ struct node *ReverseLinkedList_till_Target(struct node *head, int target)
     struct node *prev = NULL;
     struct node *next = NULL;
 
-    while(curr != NULL && curr->data != target)
+    while(curr != NULL)
     {
         next = curr->next;
         curr->next = prev;
         prev = curr;
+
+        if(curr->data == target)
+        {
+            head->next = next;
+            return prev;
+        }
+
         curr = next;
     }
 
-    head->next = curr; // Connect the last reversed node to the target node
-    
-    return prev; // Return the new head of the reversed list
+    return ReverseLinkedList(prev); // Restore the list if target was not found
 }
 
 
@@ -179,32 +193,32 @@ int main()
     printf("Original linked list:\n");
     LinkedListTraversal(head);
 
-    printf("-------------------------------\n");
+    // printf("-------------------------------\n");
 
     head = ReverseLinkedList(head);
     printf("Reversed linked list:\n");
     LinkedListTraversal(head);
 
-    printf("-------------------------------\n");
+    // printf("-------------------------------\n");
 
     head = ReverseLinkedList_till_K(head, 2);
     printf("Reversed linked list in groups of k:\n");
 
     LinkedListTraversal(head);
 
-    printf("-------------------------------\n");
+    // printf("-------------------------------\n");
 
     head = ReverseLinkedList_between_m_and_n(head, 2, 4);
     printf("Reversed linked list between m and n:\n");
     LinkedListTraversal(head);
 
-    printf("-------------------------------\n");
+    // printf("-------------------------------\n");
 
     head = ReverseLinkedList_till_Target(head, 2);
     printf("Reversed linked list till target:\n");
     LinkedListTraversal(head);
 
-    printf("-------------------------------\n");
+    // printf("-------------------------------\n");
 
     return 0;
 }
