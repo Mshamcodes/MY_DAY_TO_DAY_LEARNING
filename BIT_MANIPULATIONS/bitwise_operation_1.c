@@ -65,6 +65,22 @@ int rightMostSetBit(int num)
     return num & (~num); // Get the rightmost set bit using two's complement
 }
 
+int leftMostSetBit(int num)
+{
+    if (num == 0) 
+    {
+        return 0; // No bits are set
+    }
+    
+    int msb = 1;
+    while (num > 1) 
+    {
+        num >>= 1; // Right shift the number until it becomes 1
+        msb <<= 1; // Left shift the msb to keep track of the position
+    }
+    return msb; // Return the leftmost set bit
+}
+
 // find unique number in an array where every element is repeated twice except one
 int findUniqueNumber(int arr[], int size)
 {

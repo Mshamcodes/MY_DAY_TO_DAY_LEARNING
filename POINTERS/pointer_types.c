@@ -35,6 +35,7 @@ void integer_pointer()
     LOG_MESSAGE("Integer Pointer Example\n");
     int my_num = 10;  // Declare an integer variable
     int *p = &my_num; // Pointer to integer variable
+    LOG_MESSAGE("Integer Value: %d, Address: %p\n", my_num, (void *)&my_num);
     LOG_MESSAGE("Integer Pointer: Value = %d, Address = %p\n", *p, (void *)p);
     LOG_MESSAGE("Sizeof int pointer %u\n", sizeof(p));
 
@@ -115,7 +116,7 @@ void array_pointer()
     LOG_MESSAGE("Array Pointer: First element = %d, Address = %p\n", *ptr, (void *)ptr);
     LOG_MESSAGE("Array Pointer: First element = %d, Address = %p\n", *ptr1, (void *)ptr1);
     LOG_MESSAGE("Array Pointer: Second element = %d, Address = %p\n", *(ptr + 1), (void *)(ptr + 1));
-    LOG_MESSAGE("Array Pointer: Third element = %d, Address = %p\n", *(ptr + 2), (void *)(ptr + 2));
+    LOG_MESSAGE("Array Pointer: Third element = %d, Address = %p\n", *(ptr + 3), (void *)(ptr + 2));
     LOG_MESSAGE("Size of array pointer: %zu bytes\n", sizeof(ptr));
     LOG_MESSAGE("Size of array: %zu bytes\n", sizeof(arr));
     LOG_MESSAGE("Size of array pointer: %zu bytes\n", sizeof(int *));

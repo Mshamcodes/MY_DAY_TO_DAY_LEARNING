@@ -105,6 +105,51 @@ void rotate(int* nums, int numsSize, int k)
     ArrayReversal_2_ptr(nums + k, numsSize - k);
 }
 
+
+// Find a pair of elements in the array that sum up to the target
+void findPair(int arr[], int size, int target)
+{
+    int hash_table[1000] = {0};
+    
+    for(int i = 0; i < size; i++)
+    {
+        // Check if the complement (target - current element) exists in the hash table
+        int comp = target - arr[i];
+        
+        // If the complement exists and is marked as 1 in the hash table, it means we have found a pair that sums up to the target
+        if(comp >= 0 && hash_table[comp] == 1)
+        {
+            printf("PAIR FOUND %d %d\n",comp, arr[i]);
+            return;
+        }
+        hash_table[arr[i]] = 1;   // Mark the current element as 1 in the hash table to indicate that it has been seen
+    }
+    printf("no pair found\n");
+}
+
+
+// find first non repeating element in the array
+int findFirstNonRepeating(int arr[], int size)
+{
+    int hash_table[1000] = {0};
+    
+    // first loop to check no of times each element is repeated in the array
+    for(int i = 0; i < size; i++)
+    {
+        hash_table[arr[i]]++;
+    }
+    
+    // second loop to check the first non repeating element in the array
+    for(int i = 0; i < size; i++)
+    {
+        if(hash_table[arr[i]] == 1)
+        {
+            return arr[i];
+        }
+    }
+    return -1; // No non-repeating element found
+}
+
 int main() {
     
     int my_arr[] = {1,2,3,4,5,6};
@@ -129,6 +174,24 @@ int main() {
 
     rotate(rotate_arr, rotate_size, k);
     ArrayTraversal(rotate_arr, rotate_size);
+
+    int pair_arr[] = {1,2,3,4,5,6};
+    int pair_size = sizeof(pair_arr) / sizeof(pair_arr[0]);
+    int target = 7;
+    findPair(pair_arr, pair_size, target);
+
+    int non_repeating_arr[] = {1,2,3,2,1,4};
+    int non_repeating_size = sizeof(non_repeating_arr) / sizeof(non_repeating_arr[0]);
+    int first_non_repeating = findFirstNonRepeating(non_repeating_arr, non_repeating_size);
+    if(first_non_repeating != -1)
+    {
+        printf("First non-repeating element is: %d\n", first_non_repeating);
+    }
+    else
+    {
+        printf("No non-repeating element found.\n");
+    }
+
 
     return 0;
 }

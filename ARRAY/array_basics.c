@@ -305,9 +305,9 @@ int removeDuplicates(int arr[], int size)
 
     for(int i = 0; i < size - 1; i++)
     {
-        if(arr[i] != arr[uniqueIndex]) // Check if the current element is different from the next element
+        if(arr[i] != arr[uniqueIndex])   // Check if the current element is different from the next element
         {
-            uniqueIndex++; // Increment the unique index
+            uniqueIndex++;               // Increment the unique index
             arr[uniqueIndex] = arr[i];   // Move the unique element to the front of the array
         }
     }

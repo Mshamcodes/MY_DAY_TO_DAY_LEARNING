@@ -19,6 +19,22 @@ unsigned int swapBits(unsigned int num, int i, int j)
     return num;
 }
 
+// function to swap even and odd bits in a number
+unsigned int swapEvenOddBits(unsigned int num)
+{
+    // Mask for even bits: 0xAAAAAAAA (10101010 in binary)
+    unsigned int even_bits = num & 0xAAAAAAAA;
+    
+    // Mask for odd bits: 0x55555555 (01010101 in binary)
+    unsigned int odd_bits = num & 0x55555555;
+    
+    // Shift even bits right and odd bits left, then combine
+    even_bits >>= 1; // Shift even bits right to odd positions
+    odd_bits <<= 1;  // Shift odd bits left to even positions
+    
+    return (even_bits | odd_bits); // Combine the shifted bits
+}
+
 int main() 
 {
     unsigned int number;
