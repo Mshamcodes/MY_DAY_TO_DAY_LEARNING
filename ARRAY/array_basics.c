@@ -11,10 +11,10 @@ void PrintArray(int arr[], int size)
 }
 
 
-int find_smallest_element(int arr[], int size)
+int find_smallest_element(int arr[], int size)                                                                                                
 {
     int smallest = arr[0]; // Initialize the smallest element to the first element of the array
-
+                                 
     for(int i = 0; i < size; i++)
     {
         if(arr[i] < smallest)
@@ -136,7 +136,7 @@ int secondLargestInString(char* str)
 
 int linear_search(int arr[], int size, int postion)
 {
-    for(int i = 0; i <size; i++)
+    for(int i = 0; i < size; i++)
     {
         if(arr[i] == postion)
         {
@@ -291,6 +291,24 @@ void moveZerosToEnd(int arr[], int size)
     }
 }
 
+// Move all zeros to first
+void moveZerosToFirst(int arr[], int size)
+{
+    int count = size - 1; // Count of non-zero elements
+
+    for(int i = size - 1; i >= 0; i--)
+    {
+        if(arr[i] != 0) // If the current element is non-zero
+        {
+            arr[count--] = arr[i]; // Move the non-zero element to the end of the array
+        }
+    }
+    while(count >= 0) // Fill the remaining elements with zeros
+    {
+        arr[count--] = 0;
+    }
+}
+
 
 // Case 1: Remove values which is duplicate and smaller than the maximum value to the right of it
 // Remove duplicates from sorted array
@@ -343,6 +361,28 @@ int removeDuplicates(int* nums, int numsSize) {
 
     return j; 
     
+}
+
+// write a C code for best optimzied way for removing duplicates from sorted array using pointer
+int removeDuplicatesUsingPointer(int* nums, int numsSize) 
+{
+    if(numsSize == 0 || numsSize == 1)
+    {
+        return numsSize;
+    }
+
+    int* unique_ptr = nums; // Pointer to track the position of unique elements
+
+    for(int i = 1; i < numsSize; i++)
+    {
+        if(*(nums + i) != *unique_ptr) // Compare current element with the last unique element
+        {
+            unique_ptr++; // Move the pointer to the next position
+            *unique_ptr = *(nums + i); // Update the position with the new unique element
+        }
+    }
+
+    return (unique_ptr - nums + 1); // Return the count of unique elements
 }
 
 int main()
